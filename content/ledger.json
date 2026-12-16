@@ -1,7 +1,13 @@
 {
   "schemaVersion": 1,
   "completedLessonIds": [
-    "006"
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006",
+    "007"
   ],
   "currentPendingLesson": null,
   "crossTopicConnections": [
@@ -25,11 +31,37 @@
         "Security"
       ],
       "description": "Tunnel authentication secures the connector. Visitor authentication is a separate application or access-control decision."
+    },
+    {
+      "topics": [
+        "Indexes",
+        "DNS"
+      ],
+      "description": "Hierarchical lookup reduces search scope through intermediate levels."
+    },
+    {
+      "topics": [
+        "Concurrency",
+        "Durability"
+      ],
+      "description": "Transactions require both coordination and crash recovery; atomicity and durability are distinct."
+    },
+    {
+      "topics": [
+        "DHCP",
+        "Networking"
+      ],
+      "description": "Link-layer discovery bootstraps IP configuration before ordinary routed traffic."
     }
   ],
   "independentlyDemonstratedKnowledge": [
-    "Derives mechanisms before knowing formal names, including indexing an index, persisting recovery information, and reversible address translation.",
-    "Uses established-connection analogies to reason about bidirectional network communication."
+    "Index the index",
+    "Lock the shared database row",
+    "Preserve recovery information before responding",
+    "Reversible router mappings",
+    "Maintain a connection for future communication",
+    "Time-limit cached DNS information",
+    "A no-IP-address helpline"
   ],
   "misconceptions": [
     "Initially treated Cloudflare Tunnel as bypassing the physical router."
@@ -39,12 +71,20 @@
     "TCP five-tuples and ephemeral ports.",
     "Reverse proxies.",
     "DNS resolution versus packet routing.",
-    "Tunnel authentication versus visitor authentication."
+    "Tunnel authentication versus visitor authentication.",
+    "B-tree page layout and query plans",
+    "Hardware atomic operations and transaction isolation",
+    "WAL, fsync and cache durability",
+    "DHCP negotiation and broadcast delivery"
   ],
   "outstandingQuestions": [
-    "How do domain registration, nameservers and DNS records connect to a Cloudflare deployment?"
+    "How does PostgreSQL know which statements belong to the same transaction across concurrent backend instances?",
+    "Can you explain why reading back a value does not guarantee persistence?",
+    "How does a machine determine whether to send a packet directly or through its gateway?"
   ],
   "futureLearningTopics": [
+    "Subnet masks & ARP",
     "Domain registration, nameservers and Cloudflare DNS configuration"
-  ]
+  ],
+  "journeyStartedAt": "2026-11-30"
 }
