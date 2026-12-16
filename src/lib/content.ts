@@ -136,18 +136,6 @@ export const lessons = Object.values(lessonFiles).sort((a, b) => {
 
 export const ledger: LedgerOverview = preview ? fixtureLedger : productionLedger;
 
-export const topics = Array.from(new Set(lessons.flatMap(({ topics }) => topics))).sort((a, b) =>
-  a.localeCompare(b, 'en-SG'),
-);
-
-export const journeyStartedAt =
-  ledger.journeyStartedAt ??
-  lessons.flatMap(({ startedAt }) => (startedAt ? [startedAt] : [])).sort()[0];
-
-export const latestFixtureActivity = preview
-  ? lessons.flatMap(({ activityDates }) => activityDates).sort().at(-1)
-  : undefined;
-
 export interface DayEntry {
   lesson: Lesson;
   session: LearningSession;
