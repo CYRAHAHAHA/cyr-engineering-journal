@@ -16,8 +16,108 @@
   "relatedLessonIds": [],
   "summary": "Installed files persist independently of running processes. The kernel tracks process identity and resources, handles exits and exceptions, and releases sockets. Process supervision is distinct from application health.",
   "transcriptCompleteness": "summary_only",
-  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
-  "messages": [],
+  "transcriptNotes": "Expanded chronological record from available historical learning evidence. Original quotations are marked verbatim; other entries are historical summaries or reconstructed technical explanations, not original transcript. Individual message dates are null where unavailable. Not a complete transcript.",
+  "messages": [
+    {
+      "id": "002-001",
+      "date": "2026-12-01",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "Why does closing the terminal stop the server even though installed files remain? How could it keep running?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-002",
+      "date": "2026-12-01",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Distinguished files on disk from a running instance; proposed a background process or remote deployment.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-003",
+      "date": "2026-12-01",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Two terminals run servers on ports 3000 and 4000. Why does closing one stop only its server?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-004",
+      "date": "2026-12-01",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Initially associated the terminal directly with the port.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-005",
+      "date": "2026-12-01",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What happens if the server crashes while the terminal remains open?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-006",
+      "date": "2026-12-01",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Reasoned that Next.js interacts with the OS for networking and asked whether cleanup is automatic.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-007",
+      "date": "2026-12-01",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What if the process is forcibly killed and cannot perform cleanup?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-008",
+      "date": "2026-12-01",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Proposed that the OS must know somehow, perhaps by polling.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-009",
+      "date": "2026-12-01",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "How would the OS distinguish a process idle for 24 hours from a dead process?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-010",
+      "date": "2026-12-01",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Suggested memory becoming zero, then acknowledged uncertainty.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "002-011",
+      "date": "2026-12-01",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "The kernel tracks processes by PID, execution state, address space and resources. Normal exit enters the kernel through a system call; CPU exceptions can transfer control to the kernel, which may deliver a signal such as SIGSEGV. Explicit kill and OOM termination are other paths. The kernel releases resources when the process terminates, not because memory happens to become zero. Terminal closure can send SIGHUP; background execution, nohup, tmux, systemd, PM2 and Docker have different lifecycle and supervision roles. A hung process can remain alive; health checks distinguish availability from mere existence.",
+      "provenance": "reconstructed_explanation"
+    }
+  ],
   "learningOutcomes": {
     "independentlyRecalled": [
       "Files versus running instances",
