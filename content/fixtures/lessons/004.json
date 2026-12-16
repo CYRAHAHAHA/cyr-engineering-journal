@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "004",
+  "title": "Tracing a DNS lookup",
+  "status": "in_progress",
+  "startedAt": "2026-12-16",
+  "completedAt": null,
+  "activityDates": [
+    "2026-12-16"
+  ],
+  "timezone": "Asia/Singapore",
+  "topics": [
+    "Networking",
+    "DNS"
+  ],
+  "relatedLessonIds": [
+    "001",
+    "003"
+  ],
+  "summary": "Tracing how a name becomes an address, where cached answers can come from, and which server knows what.",
+  "transcriptCompleteness": "partial",
+  "messages": [
+    {
+      "id": "004-001",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "Imagine a machine with an empty DNS cache. Which component would the application ask first, and which component would follow referrals?"
+    }
+  ],
+  "learningOutcomes": {
+    "independentlyRecalled": [],
+    "independentlyDerived": [],
+    "promptAssisted": [],
+    "explicitlyTaught": [],
+    "misconceptionsAddressed": [],
+    "unexaminedAbstractions": [],
+    "introducedNotVerified": [],
+    "outstandingQuestions": []
+  },
+  "performanceReport": "",
+  "sessions": [
+    {
+      "id": "004-01",
+      "date": "2026-12-16",
+      "label": "Following resolver referrals"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "id": "002",
+  "title": "What happens when a process starts?",
+  "status": "completed",
+  "startedAt": "2026-12-05",
+  "completedAt": "2026-12-08",
+  "activityDates": [
+    "2026-12-05",
+    "2026-12-08"
+  ],
+  "timezone": "Asia/Singapore",
+  "topics": [
+    "Processes",
+    "Operating systems"
+  ],
+  "relatedLessonIds": [
+    "001",
+    "003"
+  ],
+  "summary": "How a program becomes a running process, what the operating system keeps track of, and what two launches share.",
+  "transcriptCompleteness": "partial",
+  "messages": [
+    {
+      "id": "002-001",
+      "date": null,
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "A program on disk contains instructions and data. Each time it is run, the operating system creates an execution context with its own process identity and resources. Some pages may be shared while each process sees its own virtual address space."
+    }
+  ],
+  "learningOutcomes": {
+    "independentlyRecalled": [],
+    "independentlyDerived": [],
+    "promptAssisted": [],
+    "explicitlyTaught": [],
+    "misconceptionsAddressed": [],
+    "unexaminedAbstractions": [],
+    "introducedNotVerified": [],
+    "outstandingQuestions": []
+  },
+  "performanceReport": "Compare two launches of the same executable. Trace which resources each process owns, then check what can be shared."
+}

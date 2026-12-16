@@ -1,0 +1,242 @@
+{
+  "schemaVersion": 1,
+  "id": "003",
+  "title": "Why an index changes a query plan",
+  "status": "completed",
+  "startedAt": "2026-12-12",
+  "completedAt": "2026-12-16",
+  "activityDates": [
+    "2026-12-12",
+    "2026-12-15",
+    "2026-12-16"
+  ],
+  "timezone": "Asia/Singapore",
+  "topics": [
+    "Databases",
+    "Query plans"
+  ],
+  "relatedLessonIds": [
+    "002",
+    "004"
+  ],
+  "summary": "A walkthrough of how a database finds rows, why selectivity matters, and when reading the whole table can be cheaper.",
+  "transcriptCompleteness": "partial",
+  "messages": [
+    {
+      "id": "003-001",
+      "date": "2026-12-12",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "Suppose a table holds one million orders. A query asks for the orders associated with a single customer. Before looking at a query plan, describe the work you expect the database to do with and without an index on `customer_id`.\n\n1. How does the database find which rows match?\n2. Where does it get the other columns requested by the query?"
+    },
+    {
+      "id": "003-002",
+      "date": "2026-12-12",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "[Sample student turn]"
+    },
+    {
+      "id": "003-003",
+      "date": "2026-12-12",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "Consider the same customer column with two different distributions. In the first table, an individual customer accounts for only a few rows. In the second table, one customer appears on most rows.\n\nWhat stays the same about the index? What changes about the work that starts after an index lookup? Try drawing the table pages and counting how many pages a lookup would have to visit."
+    },
+    {
+      "id": "003-004",
+      "date": "2026-12-12",
+      "role": "tutor",
+      "kind": "hint",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "## Think in pages\n\nA useful first approximation is to count **pages visited**, then ask whether the visits are sequential or scattered. An index lookup visits index pages and may also need to visit table pages to retrieve the rows.\n\n> For a selective query, finding a small number of row locations can save most of the table reads."
+    },
+    {
+      "id": "003-005",
+      "date": "2026-12-15",
+      "role": "tutor",
+      "kind": "clarification",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "Here are two possible plans described in plain language. A database chooses based on costs, available indexes, and its statistics.\n\n| Access path | Where it starts | Work to account for |\n| --- | --- | --- |\n| Sequential scan | First page of the table | Read the table pages and test rows against the condition |\n| Index scan | Index root | Find matching entries, then retrieve rows if needed |\n\nSeveral matching rows could live on the same page, and the arrangement of those pages matters."
+    },
+    {
+      "id": "003-006",
+      "date": "2026-12-15",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "[Sample student turn]"
+    },
+    {
+      "id": "003-007",
+      "date": "2026-12-15",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "### Compare the estimates\n\n`EXPLAIN` shows a plan without executing the query in this example. Compare plans for different values of `customer_id`, and look for changes in the estimated number of rows as well as the scan type.\n\n```sql\nEXPLAIN\nSELECT id, created_at, total\nFROM orders\nWHERE customer_id = 42;\n```\n\nA rough selectivity calculation is $s = m / N$, where $m$ is the number of matching rows and $N$ is the total number of rows. The planner typically estimates $m$ from statistics.\n\n$$\ns = \\frac{250}{1{,}000{,}000} = 0.00025\n$$\n\n- Check whether the plan names an index.\n- Compare the estimates for common and rare values.\n- Ask which table pages must still be visited."
+    },
+    {
+      "id": "003-008",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "An index can be modeled as an ordered structure containing keys and row locations. Following an entry tells the engine where to look for a row. For some queries, an index can supply every requested value, although the engine may still need additional checks.",
+      "diagram": {
+        "title": "Two ways to reach matching rows",
+        "description": "Text replacement for a visual that traces how an index lookup can skip unrelated table pages.",
+        "textRepresentation": "Sequential scan : table pages → filter → result\nIndex scan      : index → row locations → matching pages → result"
+      }
+    },
+    {
+      "id": "003-009",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "discussion",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "### One change at a time\n\nKeep the query shape fixed and change how often the filter value appears. Record which plan the database picks and what you expected before inspecting the result.\n\nThen keep the data fixed and change which columns the query requests. This helps distinguish the effect of **selectivity** from the effect of the data available in the index itself."
+    },
+    {
+      "id": "003-010",
+      "date": null,
+      "role": "tutor",
+      "kind": "discussion",
+      "format": "markdown",
+      "provenance": "reconstructed_explanation",
+      "content": "Open question: how much does the physical ordering of the table change the comparison?"
+    }
+  ],
+  "learningOutcomes": {
+    "independentlyRecalled": [
+      "Indexes can speed up finding particular rows."
+    ],
+    "independentlyDerived": [
+      "The fraction of the table returned can change the preferred access path."
+    ],
+    "promptAssisted": [
+      "A small result can still require visits to scattered pages."
+    ],
+    "explicitlyTaught": [
+      "The planner compares estimated costs across available access paths."
+    ],
+    "misconceptionsAddressed": [
+      "The presence of an index guarantees its use."
+    ],
+    "unexaminedAbstractions": [
+      "How the planner estimates the number of matching rows."
+    ],
+    "introducedNotVerified": [
+      "Index-only scans and visibility checks."
+    ],
+    "outstandingQuestions": [
+      "How does physical row order affect lookup cost?"
+    ]
+  },
+  "performanceReport": "Compare the work of each access path: index pages, table pages and row checks. Selectivity helps explain why the same index can be useful for one value and ignored for another.\n\nNext exercise: predict which plan is cheaper for a common value and a rare one. Check both with EXPLAIN, and explain what would change if the matching rows were scattered across the table.",
+  "sessions": [
+    {
+      "id": "003-01",
+      "date": "2026-12-12",
+      "label": "Comparing access paths"
+    },
+    {
+      "id": "003-02",
+      "date": "2026-12-15",
+      "label": "Testing selectivity"
+    },
+    {
+      "id": "003-03",
+      "date": "2026-12-16",
+      "label": "Query plan review"
+    },
+    {
+      "id": "003-04",
+      "date": "2026-12-16",
+      "label": "Follow-up exercise"
+    }
+  ],
+  "traitAssessments": {
+    "mentalModels": {
+      "level": "independent",
+      "evidence": "Linking an access path to the work it requires."
+    },
+    "debugging": {
+      "level": "guided",
+      "evidence": "For reading estimates and scan types with prompts."
+    },
+    "systemsReasoning": {
+      "level": "independent",
+      "evidence": "Connecting row locations to page reads."
+    },
+    "technicalCommunication": {
+      "level": "transfer",
+      "evidence": "For explaining the decision in a second example."
+    },
+    "tradeoffAnalysis": {
+      "level": "independent",
+      "evidence": "For comparing approaches as selectivity changes."
+    },
+    "applyingConcepts": {
+      "level": "guided",
+      "evidence": "For predicting a plan under a different distribution."
+    }
+  },
+  "dailyAssessments": {
+    "2026-12-16": {
+      "learned": "Why a database can skip an available index.",
+      "strengths": "Compared plans by counting the work each scan does.",
+      "practice": "Account for scattered rows when estimating page reads.",
+      "teacherNote": "Your reasoning improved when you followed the work from the index to the table.",
+      "traits": {
+        "mentalModels": {
+          "level": "independent",
+          "evidence": "Linking an access path to the work it requires."
+        },
+        "debugging": {
+          "level": "guided",
+          "evidence": "For reading estimates and scan types with prompts."
+        },
+        "systemsReasoning": {
+          "level": "independent",
+          "evidence": "Connecting row locations to page reads."
+        },
+        "technicalCommunication": {
+          "level": "transfer",
+          "evidence": "For explaining the decision in a second example."
+        },
+        "tradeoffAnalysis": {
+          "level": "independent",
+          "evidence": "For comparing approaches as selectivity changes."
+        },
+        "applyingConcepts": {
+          "level": "guided",
+          "evidence": "For predicting a plan under a different distribution."
+        }
+      }
+    },
+    "2026-12-15": {
+      "learned": "How selectivity changes the cost of a scan.",
+      "strengths": "Compared a common value with a rare one.",
+      "practice": "Distinguish matching rows from pages visited.",
+      "teacherNote": "You found the right comparison. Next, predict the cost before checking the plan."
+    },
+    "2026-12-12": {
+      "learned": "How an index locates matching rows.",
+      "strengths": "Separated finding a row from reading its values.",
+      "practice": "Track table reads after the index lookup.",
+      "teacherNote": "You broke the lookup into useful steps. Carry that model through to the table pages."
+    }
+  }
+}
