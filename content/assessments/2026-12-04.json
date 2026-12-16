@@ -1,0 +1,16 @@
+{
+  "revision": -5,
+  "date": "2026-12-04",
+  "basedOn": "Retrospective assessment through lesson 003; written 2026-12-17 from historical learning records, not a contemporaneous report",
+  "title": "Emergence of structural reasoning",
+  "assessment": "The first three lessons reveal a growing strength in constructing logical structures from constraints. In the database indexing exercise, the student recognized that a secondary mapping can make lookup more efficient and that insertion requires maintaining this additional structure. When a proposed prefix grouping became too large, he considered hash buckets and ultimately suggested indexing the index itself. This is evidence of hierarchical reasoning rather than memorization of B-tree terminology.\n\nSeveral details remained uncertain. The student initially associated an index with a physical hardware location, considered reversing a hash, and appeared to assume that an index must fit in memory. The tutor introduced logical tuple references, pages, separator keys, hash collisions and query planning. The student's own proposed character-based hierarchy resembles a trie; it should not be equated with independently deriving the full PostgreSQL B-tree implementation.\n\nCompared with the process lesson, the student appears more comfortable designing information structures than explaining low-level execution mechanisms. This is a provisional observation based on a small number of exercises. His willingness to revise a design when its constraints change is particularly useful.\n\nFuture work should connect these intuitions to actual PostgreSQL query plans, storage costs and index maintenance, while revisiting operating-system and storage boundaries. Independent application to a new query workload would provide stronger evidence than familiarity with the explanation.",
+  "strengths": [
+    "Hierarchical lookup reasoning",
+    "Recognising maintenance trade-offs"
+  ],
+  "developmentAreas": [
+    "Logical versus physical storage",
+    "Hash behavior and query planning"
+  ],
+  "focus": "Connect structural intuition to concrete database implementation."
+}
