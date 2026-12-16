@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "005",
+  "title": "Database durability and crash recovery",
+  "status": "completed",
+  "startedAt": "2026-12-06",
+  "completedAt": "2026-12-06",
+  "activityDates": [
+    "2026-12-06"
+  ],
+  "timezone": "Asia/Singapore",
+  "topics": [
+    "PostgreSQL",
+    "Storage",
+    "Durability"
+  ],
+  "relatedLessonIds": [],
+  "summary": "Write-ahead logging records recovery information before data pages are flushed. Durable commit requires appropriate storage synchronization; reading from a cache is not proof of persistence. Recovery uses log records and page sequence information.",
+  "transcriptCompleteness": "summary_only",
+  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
+  "messages": [],
+  "learningOutcomes": {
+    "independentlyRecalled": [
+      "Recovery information before acknowledgement"
+    ],
+    "independentlyDerived": [
+      "Original and expected values"
+    ],
+    "promptAssisted": [],
+    "explicitlyTaught": [
+      "Page cache, fsync, WAL, checkpoints, LSNs"
+    ],
+    "misconceptionsAddressed": [],
+    "unexaminedAbstractions": [],
+    "introducedNotVerified": [
+      "Page cache, fsync, WAL, checkpoints, LSNs"
+    ],
+    "outstandingQuestions": [
+      "Why read-back does not guarantee durability"
+    ]
+  },
+  "performanceReport": "You reasoned towards recording recovery information before acknowledging success and considered original and expected values to prevent duplicate replay. Your proposed read-back check revealed a gap in understanding the OS page cache. We introduced fsync and WAL. Future exercises should test whether you can explain durability without relying on the database as a black box."
+}
