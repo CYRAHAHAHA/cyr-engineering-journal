@@ -17,9 +17,109 @@
   ],
   "relatedLessonIds": [],
   "summary": "A check-then-update race can oversell a slot. Database row locks or conditional updates coordinate concurrent clients; a transaction groups registration and decrement. Hardware atomic operations underpin synchronization.",
-  "transcriptCompleteness": "summary_only",
-  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
-  "messages": [],
+  "transcriptCompleteness": "partial",
+  "transcriptNotes": "Expanded chronological record from available historical learning evidence. Original quotations are marked verbatim; other entries are historical summaries or reconstructed technical explanations, not original transcript. Individual message dates are null where unavailable. Not a complete transcript.",
+  "messages": [
+    {
+      "id": "004-001",
+      "date": null,
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "Two users register for one remaining event slot. Both read one remaining slot, insert a registration and update the count. Why can both succeed?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-002",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Identified the check/update gap, considered decrementing first and cancellation, and proposed exclusive access to the row with waiting clients.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-003",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Would an isLocked variable in each of three backend servers solve the race?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-004",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Recognized that coordination must happen at the shared authoritative database.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-005",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Who locks the lock when two CPU cores simultaneously read an unlocked state?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-006",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Initially reiterated the database guarantee; then considered timestamps and sequential ordering.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-007",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Can checking and replacing a lock value be combined into one indivisible operation?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "004-008",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "No idea",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-009",
+      "date": null,
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "Atomic compare-and-swap combines a conditional check and change. Hardware cache coherence and atomic instructions underpin software synchronization; database row locks coordinate transactions. SELECT FOR UPDATE can lock a row until transaction completion. Alternatively UPDATE events SET remaining_slots=remaining_slots-1 WHERE remaining_slots>0 RETURNING ... performs the conditional change atomically. Registration and decrement belong in one transaction so failure rolls both back. A Supabase RPC can execute this inside PostgreSQL; a direct PostgreSQL client can also use BEGIN and COMMIT on one connection. Constraints, authorization and idempotency remain important.",
+      "provenance": "reconstructed_explanation"
+    },
+    {
+      "id": "004-010",
+      "date": null,
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "Asked why business logic should live in Supabase rather than deployed JavaScript Lambda code.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "004-011",
+      "date": null,
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "Separate Supabase HTTP requests ordinarily have separate transaction boundaries. An RPC can group statements; a Lambda using a direct PostgreSQL driver can also maintain a transaction on a single connection. Keep invariants and constraints in the database, external API orchestration in application code, and version SQL functions as migrations. Connection pooling and authorization context require care. The question of how PostgreSQL identifies transaction membership across concurrent clients remains open.",
+      "provenance": "reconstructed_explanation"
+    }
+  ],
   "learningOutcomes": {
     "independentlyRecalled": [
       "Race window",
