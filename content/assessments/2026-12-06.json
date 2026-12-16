@@ -1,0 +1,16 @@
+{
+  "revision": -3,
+  "date": "2026-12-06",
+  "basedOn": "Retrospective assessment through lesson 005; written 2026-12-17 from historical learning records, not a contemporaneous report",
+  "title": "Reasoning about failure and recovery",
+  "assessment": "The student is beginning to reason beyond successful execution toward what happens when systems fail. In the durability lesson, he proposed storing recovery information before acknowledging a database update, then considered original and expected values as a way to avoid duplicate effects during replay. He recognized ordering as relevant when separate writes could be interrupted by a crash.\n\nThese ideas show useful recovery-oriented intuition, but they do not yet constitute a complete crash-consistency protocol. The student did not resolve the failure window between writing data and recording completion. His suggestion to read the updated value before responding exposed a further assumption: that a successful read proves physical persistence. The subsequent explanation distinguished operating-system page caches from durable storage and introduced fsync, write-ahead logging, commit records and checkpoints.\n\nA pattern across the process, concurrency and durability lessons is that the student can identify what guarantee a component must provide before understanding the mechanism that makes the guarantee possible. In contrast, his database indexing exercise showed stronger independent structural design. These observations suggest that future lessons should deliberately cross the boundary between application-level logic and operating-system or hardware behavior.\n\nThe next useful test is a new failure scenario requiring the student to distinguish atomicity, durability and idempotency without relying on the database as a black box.",
+  "strengths": [
+    "Recovery-oriented reasoning",
+    "Recognising ordering constraints"
+  ],
+  "developmentAreas": [
+    "Cache versus durable storage",
+    "Crash-safe replay and commit guarantees"
+  ],
+  "focus": "Explain failure guarantees across software and storage layers."
+}
