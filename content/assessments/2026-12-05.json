@@ -1,0 +1,16 @@
+{
+  "revision": -4,
+  "date": "2026-12-05",
+  "basedOn": "Retrospective assessment through lesson 004; written 2026-12-17 from historical learning records, not a contemporaneous report",
+  "title": "Recognising shared authority",
+  "assessment": "Across four lessons, the student has shown a recurring tendency to reason through relationships, mappings and component responsibilities. In the event registration exercise, he independently identified the race between reading availability and updating the remaining count. He considered the implications of decrementing first and cancellation, then proposed exclusive row access with waiting clients.\n\nWhen the scenario introduced multiple backend servers, he correctly placed coordination at the shared authoritative database rather than in independent application variables. This is significant evidence of systems reasoning: he recognized that the scope of coordination must match the scope of the shared state.\n\nThe next abstraction boundary emerged when asked how the lock itself avoids a race. The student considered timestamps and ordering but could not derive an indivisible check-and-change mechanism. Hardware atomic operations, cache coherence, database row locks and transaction boundaries were subsequently introduced. These should remain classified as taught until tested independently.\n\nThe discussion about Supabase versus Lambda also showed an interest in practical architectural trade-offs rather than merely accepting a prescribed implementation. The distinction between separate HTTP transactions and statements on one database connection remains an important follow-up.\n\nThe recommended direction is to investigate transaction identity, isolation and failure behavior, connecting the student's strong intuition about shared authority with the concrete guarantees supplied by hardware, operating systems and databases.",
+  "strengths": [
+    "Race detection",
+    "Recognising shared coordination authority"
+  ],
+  "developmentAreas": [
+    "Atomic synchronization",
+    "Transaction identity and isolation"
+  ],
+  "focus": "Understand the implementation of coordination guarantees."
+}
