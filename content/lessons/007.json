@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "id": "007",
+  "title": "DHCP and network bootstrapping",
+  "status": "completed",
+  "startedAt": "2026-12-08",
+  "completedAt": "2026-12-16",
+  "activityDates": [
+    "2026-12-08",
+    "2026-12-16"
+  ],
+  "timezone": "Asia/Singapore",
+  "topics": [
+    "Networking",
+    "DHCP",
+    "MAC addresses"
+  ],
+  "relatedLessonIds": [],
+  "summary": "Link-layer identity and broadcast allow discovery before IP assignment. DHCP negotiates a lease and supplies IP, subnet, gateway and DNS configuration. The initial IPv4 discovery can use 0.0.0.0 and broadcast destination.",
+  "transcriptCompleteness": "partial",
+  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
+  "messages": [
+    {
+      "id": "007-001",
+      "date": "2026-12-16",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "There has to be some kind of identity, inherent to the laptop itself right?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "007-002",
+      "date": "2026-12-16",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "The shared local network will know the right ‘destination’ when it receives a ‘hellopppp’ message, almost like a societal standard, for the teacher to answer a student who is raising his hands",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "007-003",
+      "date": "2026-12-16",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "No it doesn’t, the message can be passed\n\nEach decision is either\n\n1) can I help you\n2) let me pass it on (intelligently, somewhat, definitely not randomly)",
+      "provenance": "verbatim"
+    }
+  ],
+  "learningOutcomes": {
+    "independentlyRecalled": [
+      "Device identity before IP",
+      "Dynamic allocation service"
+    ],
+    "independentlyDerived": [
+      "Standard discovery message"
+    ],
+    "promptAssisted": [
+      "Reserved destination"
+    ],
+    "explicitlyTaught": [
+      "MAC, broadcast, DHCP DORA and leases"
+    ],
+    "misconceptionsAddressed": [],
+    "unexaminedAbstractions": [],
+    "introducedNotVerified": [
+      "MAC, broadcast, DHCP DORA and leases"
+    ],
+    "outstandingQuestions": [
+      "Subnet masks, ARP and next-hop selection"
+    ]
+  },
+  "performanceReport": "You independently identified device identity before IP allocation and proposed a dedicated allocation service and standard discovery message. You initially attributed destination selection to the network, then explored forwarding and a reserved destination with guidance. Broadcast required explanation. Your strengths remain logical mappings and service responsibilities; future work should investigate concrete packet delivery and verify retention through new scenarios."
+}
