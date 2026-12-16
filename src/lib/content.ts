@@ -150,7 +150,3 @@ for (const lesson of lessons) {
     activityByDate.set(date, [...existing, ...entries.map((session) => ({ lesson, session }))]);
   }
 }
-
-export function lessonHref(id: string, section?: string) {
-  return '#/lessons/' + encodeURIComponent(id) + (section ? '/' + section : '');
-}

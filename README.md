@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the [journal](http://127.0.0.1:5173/) or a [sample lesson](http://127.0.0.1:5173/#/lessons/003). Vite applies edits as you save.
+Open the [journal](http://127.0.0.1:5173/). Vite applies edits as you save.
 
 | To change | Start here |
 | --- | --- |
@@ -38,4 +38,4 @@ npm run build
 npm run preview
 ```
 
-The production preview is served under `/cyr-engineering-journal/` on the URL printed by Vite. It uses `content/lessons/`, `content/ledger.json` and `content/overview.json`. Lesson links use URL fragments so GitHub Pages can serve them directly from the same static entry page.
+The production preview is served under `/cyr-engineering-journal/` on the URL printed by Vite. It uses `content/lessons/`, `content/ledger.json` and `content/overview.json`. Select a lesson in the sidebar to open its report and conversation.

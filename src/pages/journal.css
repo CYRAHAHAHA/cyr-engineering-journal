@@ -37,24 +37,8 @@
   backdrop-filter: blur(18px);
 }
 .journal-days { display: flex; flex-direction: column; overflow: hidden; background: #e2f4f8ad; }
-.journal-days nav { display: grid; flex: 1; min-height: 0; align-content: start; grid-auto-rows: max-content; gap: .3rem; overflow: auto; overscroll-behavior: contain; padding: .25rem .55rem .8rem; }
-.journal-days nav button {
-  position: relative;
-  display: grid;
-  gap: .27rem;
-  text-align: left;
-  width: 100%;
-  padding: .66rem .68rem .66rem .85rem;
-  border: 1px solid transparent;
-  border-radius: .82rem;
-  background: transparent;
-  color: inherit;
-  overflow-wrap: anywhere;
-  transition: background-color 140ms, border-color 140ms;
-}
-.journal-days nav button time { color: var(--journal-muted); font-weight: 710; font-size: .73rem; }
-.journal-days nav button span { font-size: .81rem; font-weight: 590; line-height: 1.33; }
-.journal-days nav button:hover { background: #ffffff7a; }
+.journal-days nav { display: grid; flex: 1; min-height: 0; align-content: start; grid-auto-rows: max-content; gap: .3rem; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; padding: .25rem .55rem .8rem; }
+.journal-days nav::-webkit-scrollbar { display: none; }
 .journal-days nav button:focus-visible { outline-offset: -2px; }
 .journal-reading {
   overflow: auto;
@@ -137,36 +121,40 @@
 
 .journal-days { padding-bottom: 2.3rem; }
 .journal-days nav { padding-top: 1.05rem; }
-.journal-days nav .timeline-day {
+.timeline-day {
   display: grid;
+  align-content: start;
   gap: .35rem;
-  padding: .72rem .72rem .78rem;
-  border: 1px solid transparent;
-  border-bottom-color: #52879825;
+  min-width: 0;
+  width: 100%;
+  padding: .72rem .75rem;
+  border: 1px solid #ffffff80;
   border-radius: .8rem;
-  background: transparent;
+  background: #f2fbfc61;
+  color: var(--journal-ink);
   text-align: left;
+  overflow-wrap: anywhere;
 }
+.timeline-day { transition: background-color 140ms, border-color 140ms; }
 .timeline-day-meta {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: .5rem;
-  color: var(--journal-muted);
+  gap: .15rem .5rem;
+  color: var(--journal-blue);
   font-size: .7rem;
-  font-weight: 700;
+  font-weight: 740;
   line-height: 1.2;
 }
-.journal-days nav button .timeline-day-meta { font-size: .7rem; line-height: 1.2; }
-.timeline-day-meta > span { color: var(--journal-blue); white-space: nowrap; }
-.journal-days nav button .timeline-day-meta > span { color: var(--journal-blue); font-size: inherit; font-weight: 700; line-height: inherit; }
-.journal-days nav button .timeline-day-meta time { color: var(--journal-muted); white-space: nowrap; font: inherit; }
-.journal-days nav .timeline-day > strong {
-  color: var(--journal-ink);
-  font-size: clamp(.82rem, 1.1vw, .96rem);
-  font-weight: 650;
-  line-height: 1.28;
+.timeline-day-meta time {
+  color: var(--journal-muted);
+  white-space: nowrap;
 }
+.timeline-day > strong {
+  font: 700 clamp(.82rem, 1.1vw, .96rem)/1.28 var(--interface);
+}
+.timeline-day-description { color: var(--journal-muted); font-size: .75rem; line-height: 1.42; }
 .journal-days nav .timeline-day:hover { background: #ffffff70; }
 .journal-days nav .timeline-day[aria-current="true"] {
   border-color: #ffffffd9;
@@ -196,24 +184,13 @@
 .overview-tab:enabled:hover, .overview-tab[aria-pressed="true"] { background: #d8f1ed; }
 .overview-tab:disabled { opacity: .55; cursor: default; }
 @media (max-width: 56rem) {
-  .timeline-day-meta { font-size: clamp(.55rem, 1.55vw, .68rem); gap: .2rem; }
+  .timeline-day-meta { font-size: clamp(.55rem, 1.55vw, .68rem); }
   .journal-days nav .timeline-day { padding-inline: .48rem; }
   .journal-days nav .timeline-day > strong { font-size: .74rem; }
 }
 
 /* Cumulative overview */
-.overview-log-panel { padding-top: 1.2rem; }
-.overview-log-heading { padding: .2rem .95rem .8rem; }
 .overview-eyebrow { color: var(--journal-blue); font-size: .68rem; font-weight: 780; letter-spacing: .08em; text-transform: uppercase; }
-.overview-log-heading h2 { margin-top: .25rem; font: 740 clamp(1rem, 1.55vw, 1.3rem)/1.12 var(--interface); letter-spacing: -.035em; }
-.overview-milestones { display: flex; flex: 1; min-height: 0; flex-direction: column; gap: .55rem; overflow: auto; overscroll-behavior: contain; padding: .35rem .62rem 1rem; }
-.overview-milestone { padding: .65rem .68rem; border: 1px solid #ffffff72; border-radius: .8rem; background: #f2fbfc61; }
-.overview-milestone-meta { display: flex; justify-content: space-between; gap: .35rem; color: var(--journal-blue); font-size: .62rem; font-weight: 740; }
-.overview-milestone-meta time { color: var(--journal-muted); white-space: nowrap; font: inherit; }
-.overview-milestone h3 { margin-top: .3rem; font: 720 .8rem/1.2 var(--interface); }
-.overview-milestone h3 a { color: inherit; text-decoration: none; }
-.overview-milestone h3 a:hover { text-decoration: underline; text-underline-offset: .16em; }
-.overview-milestone p { margin-top: .32rem; color: var(--journal-muted); font-size: .69rem; line-height: 1.42; }
 .overview-column { display: flex; flex-direction: column; gap: .85rem; }
 .overview-column > h2, .assessment-heading h2 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
 .overview-fixture-label { align-self: flex-start; padding: .18rem .55rem; border-radius: 2rem; background: #d3eee9; color: #1d665e; font-size: .68rem; font-weight: 700; }
@@ -258,19 +235,11 @@
 .discovery-row strong, .question-row strong { font-size: .76rem; }
 .discovery-row > span, .question-row > p { color: var(--journal-muted); font-size: .73rem; line-height: 1.4; }
 .overview-evidence { color: var(--journal-muted); font-size: .65rem; }
-.overview-evidence a { color: inherit; text-underline-offset: .14em; }
 .overview-subsection > ul { margin: .45rem 0 0; padding-inline-start: 1rem; font-size: .76rem; }
 .overview-empty { color: var(--journal-muted); font-size: .84rem; }
 
 @media (max-width: 56rem) {
-  .journal-layout.is-overview { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); padding-top: .7rem; }
-  .is-overview .journal-days { grid-row: auto; }
-  .is-overview .overview-log-panel { padding-top: .65rem; }
-  .overview-log-heading { padding-inline: .7rem; }
-  .overview-milestones { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-content: start; gap: .35rem; padding-inline: .45rem; }
-  .overview-milestone { padding: .46rem .5rem; }
-  .overview-milestone p { font-size: .64rem; }
-  .overview-milestone-meta { font-size: .58rem; }
+  .journal-layout.is-overview { grid-template-rows: repeat(2, minmax(0, 1fr)); }
   .overview-column { padding: .8rem; }
   .assessment-columns { grid-template-columns: 1fr; }
 }

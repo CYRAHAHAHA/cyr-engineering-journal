@@ -8,17 +8,10 @@
   --rule: #97a8bd;
   --accent: #265680;
   --accent-wash: #e1eafb;
-  --complete: #3b676d;
-  --skipped: #637487;
-  --progress: #895239;
   --display: Georgia, 'Times New Roman', serif;
   --interface: system-ui, sans-serif;
   --prose: Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  --frame: 73rem;
-  --gutter: clamp(1.25rem, 4.6vw, 5rem);
-  --measure: 42rem;
-  --section-gap: clamp(3rem, 6.3vw, 6rem);
   font-family: var(--interface);
   color: var(--ink);
   background: var(--paper);
@@ -48,11 +41,6 @@ h3 { font-size: 2rem; }
 ul, ol { padding-inline-start: 1.4rem; }
 time { font-variant-numeric: tabular-nums; }
 
-.frame {
-  width: min(var(--frame), calc(100% - 2 * var(--gutter)));
-  margin-inline: auto;
-}
-
 .sr-only {
   position: absolute;
   width: 1px;
@@ -64,49 +52,7 @@ time { font-variant-numeric: tabular-nums; }
 
 html, body, #root, #main { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 .sample-label { color: var(--quiet); font-size: 0.69rem; font-weight: 620; white-space: nowrap; }
-.lesson-reader { height: 100%; overflow: auto; overscroll-behavior: contain; padding-bottom: 2rem; }
-
-.lesson-facts dt { color: var(--quiet); font-size: 0.77rem; font-weight: 600; }
-
-.status-label {
-  display: inline-flex;
-  gap: 0.4rem;
-  align-items: center;
-  font-size: 0.75rem;
-  font-weight: 650;
-  color: var(--quiet);
-}
-.status-dot {
-  display: inline-block;
-  flex: 0 0 auto;
-  width: 0.43rem;
-  height: 0.43rem;
-  border-radius: 50%;
-}
-.status-dot.completed { background: var(--complete); }
-.status-dot.in_progress { background: var(--progress); }
-.status-dot.skipped { background: var(--skipped); }
-
-.lesson-header { padding-block: 2rem 1.75rem; border-bottom: 1px solid var(--rule); }
-.back-link { font-size: 0.85rem; font-weight: 650; text-decoration-thickness: 1px; }
-.back-link span { margin-right: 0.25rem; }
-.lesson-index { display: flex; align-items: center; gap: 0.8rem; margin-top: 2rem; color: var(--accent); font-size: 0.83rem; font-weight: 750; }
-.lesson-header h1 { margin: 0.45rem 0 1.2rem; font-size: clamp(3.1rem, 6.1vw, 5.6rem); max-width: 54rem; text-wrap: balance; }
-.lesson-facts { display: flex; flex-wrap: wrap; gap: 0.65rem 1.75rem; }
-.lesson-facts dd { font-size: 0.83rem; font-weight: 650; }
-.lesson-facts time { display: inline-block; }
-.lesson-facts time + time::before { content: "·"; display: inline-block; margin-inline: 0.4em; color: var(--quiet); }
-
-.reading-layout { width: min(100%, var(--measure)); margin-inline: auto; padding-top: 1.5rem; }
-.lesson-contents { margin-bottom: 1.45rem; color: var(--quiet); font-size: 0.86rem; }
-.lesson-contents summary { cursor: pointer; font-weight: 700; }
-.lesson-contents ul { margin: 0.5rem 0 0; display: flex; flex-wrap: wrap; list-style: none; padding: 0; gap: 0.45rem 1rem; }
-.reading-column { min-width: 0; }
-.report { padding: clamp(1rem, 3vw, 1.8rem); background: var(--wash); border: 1px solid var(--line); border-top: 2px solid var(--accent); }
-.report h2 { color: var(--accent); }
-.reading-section { margin-top: clamp(2.35rem, 5vw, 3.75rem); border-top: 1px solid var(--rule); padding-top: 1.15rem; }
 .markdown { font-family: var(--prose); font-size: 1.05rem; line-height: 1.75; overflow-wrap: anywhere; }
-.report .markdown, .reading-section > .markdown { margin-top: 0.7rem; }
 .markdown > :first-child { margin-top: 0; }
 .markdown > :last-child { margin-bottom: 0; }
 .markdown p + p { margin-top: 0.85rem; }
@@ -133,21 +79,6 @@ html, body, #root, #main { width: 100%; height: 100%; margin: 0; overflow: hidde
 .diagram-replacement figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 0.6rem; margin-bottom: 0.4rem; font-size: 0.85rem; }
 .diagram-replacement figcaption span { color: var(--quiet); }
 .diagram-replacement pre { margin-bottom: 0; }
-.outcome-list, .related-list { margin: 0.95rem 0 0; }
-.outcome-list > div { border-top: 1px solid var(--line); padding-block: 0.7rem; }
-.outcome-list dt { font-size: 0.88rem; font-weight: 750; }
-.outcome-list dd { font-size: 0.9rem; margin-top: 0.15rem; }
-.outcome-list ul { margin-block: 0; padding-inline-start: 1.1rem; }
-.related-list { list-style: none; padding: 0; }
-.related-list li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; border-top: 1px solid var(--line); padding-block: 0.6rem; }
-.related-list span { color: var(--quiet); font-size: 0.75rem; }
-.related-list a { font-weight: 650; }
-.loading-lesson { padding-block: 2rem; }
-.missing { padding-block: var(--section-gap); }
-.missing p { margin-top: 0.8rem; }
-
-
 @media (max-width: 43rem) {
-  .lesson-facts { gap: 0.7rem 1.1rem; }
   .message-header time { margin-inline-start: 0; }
 }

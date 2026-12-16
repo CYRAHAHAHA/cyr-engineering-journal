@@ -1,37 +1,8 @@
 import { useState } from 'react';
 import { displayDate } from '../lib/dates';
 import type { OverviewContent, AssessmentSnapshot } from '../lib/overview';
-import type { Lesson } from '../lib/content';
-
-function lessonLink(id: string, lessons: Lesson[], knownTitles: Record<string, string>) {
-  const lesson = lessons.find((candidate) => candidate.id === id);
-  return lesson && knownTitles[id] === lesson.title ? `#/lessons/${encodeURIComponent(id)}` : undefined;
-}
-
-function EvidenceLinks({ ids, lessons, knownTitles }: { ids: string[]; lessons: Lesson[]; knownTitles: Record<string, string> }) {
-  return <span className="overview-evidence">{ids.map((id, index) => {
-    const href = lessonLink(id, lessons, knownTitles);
-    return <span key={id}>{index > 0 && ', '}{href ? <a href={href}>Lesson {id}</a> : `Lesson ${id}`}</span>;
-  })}</span>;
-}
-
-export function LearningLog({ data, lessons }: { data: OverviewContent; lessons: Lesson[] }) {
-  return <>
-    <header className="overview-log-heading">
-      <p className="overview-eyebrow">Portfolio</p>
-      <h2>Cumulative learning log</h2>
-    </header>
-    <nav className="overview-milestones" aria-label="Cumulative learning milestones">
-      {data.milestones.map((milestone) => {
-        const href = lessonLink(milestone.lessonId, lessons, data.linkedLessonTitles);
-        return <article className="overview-milestone" key={milestone.lessonId}>
-          <div className="overview-milestone-meta"><span>Lesson {milestone.lessonId}</span><time dateTime={milestone.date}>{displayDate(milestone.date, true)}</time></div>
-          <h3>{href ? <a href={href}>{milestone.title}</a> : milestone.title}</h3>
-          <p>{milestone.description}</p>
-        </article>;
-      })}
-    </nav>
-  </>;
+function LessonReferences({ ids }: { ids: string[] }) {
+  return <span className="overview-evidence">{ids.map((id) => 'Lesson ' + id).join(', ')}</span>;
 }
 
 function AssessmentHistory({ history }: { history: AssessmentSnapshot[] }) {
@@ -60,7 +31,7 @@ function AssessmentHistory({ history }: { history: AssessmentSnapshot[] }) {
   </>;
 }
 
-function KnowledgeLandscape({ data, lessons }: { data: OverviewContent; lessons: Lesson[] }) {
+function KnowledgeLandscape({ data }: { data: OverviewContent }) {
   const [selectedId, setSelectedId] = useState(data.knowledgeNodes[0]?.id ?? '');
   const selected = data.knowledgeNodes.find(({ id }) => id === selectedId);
   const connections = data.knowledgeEdges.filter(({ from, to }) => from === selectedId || to === selectedId)
@@ -75,25 +46,25 @@ function KnowledgeLandscape({ data, lessons }: { data: OverviewContent; lessons:
       </div>
       {selected && <section className="knowledge-connections" aria-live="polite">
         <h3>{selected.label}</h3>
-        <p><EvidenceLinks ids={selected.lessonIds} lessons={lessons} knownTitles={data.linkedLessonTitles} /></p>
+        <p><LessonReferences ids={selected.lessonIds} /></p>
         {connections.length ? <ul>{connections.map(({ label, node }) => <li key={node!.id}><span>{label}</span>{node!.label}</li>)}</ul> : <p>Start with this topic and explore its neighbouring ideas.</p>}
       </section>}
     </> : <p className="overview-empty">Knowledge connections will appear here as they are documented.</p>}
     {data.derivedDiscoveries.length > 0 && <section className="overview-subsection"><h3>Independently derived discoveries</h3>
       {data.derivedDiscoveries.map((item) => <article className="discovery-row" key={item.discovery}>
-        <strong>{item.discovery}</strong><span>{item.concept}</span><EvidenceLinks ids={item.lessonIds} lessons={lessons} knownTitles={data.linkedLessonTitles} />
+        <strong>{item.discovery}</strong><span>{item.concept}</span><LessonReferences ids={item.lessonIds} />
       </article>)}
     </section>}
     {data.outstandingQuestions.length > 0 && <section className="overview-subsection"><h3>Outstanding questions</h3>
       {data.outstandingQuestions.map((item) => <article className="question-row" key={item.title}>
-        <strong>{item.title}</strong><p>{item.question}</p><EvidenceLinks ids={[item.lessonId]} lessons={lessons} knownTitles={data.linkedLessonTitles} />
+        <strong>{item.title}</strong><p>{item.question}</p><LessonReferences ids={[item.lessonId]} />
       </article>)}
     </section>}
     {data.futureDirections.length > 0 && <section className="overview-subsection"><h3>Next direction</h3><ul>{data.futureDirections.map((item) => <li key={item}>{item}</li>)}</ul></section>}
   </>;
 }
 
-export function OverviewPage({ data, lessons }: { data: OverviewContent; lessons: Lesson[] }) {
+export function OverviewPage({ data }: { data: OverviewContent }) {
   return <>
     <section className="journal-reading overview-column overview-assessment" aria-label="Cumulative assessment">
       {data.latestAssessment && <p className="overview-fixture-label">{import.meta.env.DEV ? 'Sample data' : ''}</p>}
@@ -101,12 +72,12 @@ export function OverviewPage({ data, lessons }: { data: OverviewContent; lessons
       {data.reasoningPatterns.length > 0 && <section className="overview-patterns">
         <h3>Patterns in your reasoning</h3>
         {data.reasoningPatterns.map((pattern) => <article className="reasoning-pattern" key={pattern.id}>
-          <h4>{pattern.title}</h4><p>{pattern.description}</p><p className="pattern-evidence">Evidence · {pattern.evidence} · <EvidenceLinks ids={pattern.lessonIds} lessons={lessons} knownTitles={data.linkedLessonTitles} /></p>
+          <h4>{pattern.title}</h4><p>{pattern.description}</p><p className="pattern-evidence">Evidence · {pattern.evidence} · <LessonReferences ids={pattern.lessonIds} /></p>
         </article>)}
       </section>}
     </section>
     <section className="journal-reading overview-column overview-knowledge" aria-label="Knowledge landscape">
-      <KnowledgeLandscape data={data} lessons={lessons} />
+      <KnowledgeLandscape data={data} />
     </section>
   </>;
 }
