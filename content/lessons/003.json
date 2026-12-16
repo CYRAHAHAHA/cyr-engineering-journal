@@ -16,9 +16,163 @@
   ],
   "relatedLessonIds": [],
   "summary": "B-tree indexes maintain ordered keys and tuple references in pages. Hierarchical separator keys allow selective page reads; indexes consume storage and require maintenance. The planner chooses access paths.",
-  "transcriptCompleteness": "summary_only",
-  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
-  "messages": [],
+  "transcriptCompleteness": "partial",
+  "transcriptNotes": "Expanded chronological record from available historical learning evidence. Original quotations are marked verbatim; other entries are historical summaries or reconstructed technical explanations, not original transcript. Individual message dates are null where unavailable. Not a complete transcript.",
+  "messages": [
+    {
+      "id": "003-001",
+      "date": null,
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "How does a registered user persist across application, database and computer restarts?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-002",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Compared a database to a file with specialized reads, writes and authentication; recognized that stored data persists independently of the PostgreSQL process.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-003",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "With one million users, how can SELECT by ID avoid scanning every row?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-004",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Suggested hashes and indexing; recognized sequential brute force as O(n).",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-005",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What happens on insertion if all six columns are indexed, although only ID and email are frequently queried?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-006",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Index physically represents a location on the hardware. It’s almost like an additional mapping that’s more efficiently queryable (although I’m not sure how, but I reckon it’s similar to something like making searches faster with methods like halving to find the answer at nlog2) Every new data inserted needs the indexes to adjust themselves to be able to fit the structure of the new data",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "003-007",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Design an email index on SSD without rearranging rows or fitting everything in RAM.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-008",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Proposed ordered groups based on the first three letters.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-009",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What if a prefix group grows to 1.2 million entries?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-010",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Proposed hashing entire emails, modulo buckets and sorted numerical lookup; considered reversing the hash.",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "003-011",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "A sorted fixed-width index occupies 10GB but RAM is 4GB. How can you search it?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-012",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Index the index",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "003-013",
+      "date": null,
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What would the upper-level index store?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-014",
+      "date": null,
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "It could be, the very first letter, so it’s maybe about 50 characters Then the 2nd letter, the 3rd At each point it’s searching for 50",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-015",
+      "date": null,
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "A character trie resembles the proposed structure. PostgreSQL B-trees instead use ordered keys and page-level separator keys to navigate to leaf pages. Typical PostgreSQL pages are 8KB; only relevant pages need be loaded. Leaf entries refer to heap tuples by logical page and item identifiers, not direct SSD addresses. Hashes are not generally reversible and collisions require handling. B-trees support range queries and ordering, while hash indexes support equality. Indexes consume storage and require maintenance, including splits. Primary keys and unique constraints normally create indexes; arbitrary columns are not automatically indexed. EXPLAIN ANALYZE reveals actual query plans.",
+      "provenance": "reconstructed_explanation"
+    },
+    {
+      "id": "003-016",
+      "date": null,
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "Asked whether an index for ten million distinct emails contains all ten million emails.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "003-017",
+      "date": null,
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "A conventional B-tree leaf level stores indexed values and references; upper levels contain separator keys. The index has real storage overhead. PostgreSQL exposes pg_table_size, pg_indexes_size and pg_total_relation_size.",
+      "provenance": "reconstructed_explanation"
+    }
+  ],
   "learningOutcomes": {
     "independentlyRecalled": [
       "Index maintenance",
