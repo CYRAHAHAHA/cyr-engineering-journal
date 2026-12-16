@@ -9,10 +9,8 @@
   --accent: #265680;
   --accent-wash: #e1eafb;
   --complete: #3b676d;
-  --complete-wash: #dcebee;
   --skipped: #637487;
   --progress: #895239;
-  --progress-wash: #eee2d9;
   --display: Georgia, 'Times New Roman', serif;
   --interface: system-ui, sans-serif;
   --prose: Georgia, 'Times New Roman', serif;
@@ -55,22 +53,13 @@ time { font-variant-numeric: tabular-nums; }
   margin-inline: auto;
 }
 
-.sr-only, .skip-link:not(:focus) {
+.sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.skip-link:focus {
-  position: absolute;
-  z-index: 2;
-  left: 1rem;
-  top: 1rem;
-  padding: 0.5rem 0.75rem;
-  background: var(--paper);
 }
 
 html, body, #root, #main { width: 100%; height: 100%; margin: 0; overflow: hidden; }
@@ -97,59 +86,6 @@ html, body, #root, #main { width: 100%; height: 100%; margin: 0; overflow: hidde
 .status-dot.completed { background: var(--complete); }
 .status-dot.in_progress { background: var(--progress); }
 .status-dot.skipped { background: var(--skipped); }
-
-.activity { background: var(--wash); border: 1px solid var(--line); border-top: 2px solid var(--rule); padding: clamp(0.95rem, 2.1vw, 1.65rem); }
-.activity h2 { font-size: clamp(2rem, 3vw, 2.55rem); }
-.calendar-navigation { display: flex; margin-top: 0.9rem; align-items: center; justify-content: space-between; gap: 0.35rem; }
-.icon-button {
-  height: 2.25rem;
-  width: 2.25rem;
-  flex: 0 0 auto;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  display: grid;
-  place-items: center;
-}
-.icon-button:hover { border-color: var(--rule); background: var(--paper); }
-.chevron { display: block; width: 0.46rem; height: 0.46rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; }
-.chevron.previous { transform: translateX(1px) rotate(135deg); }
-.chevron.next { transform: translateX(-1px) rotate(-45deg); }
-.calendar-selects { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 0.15rem; }
-.calendar-selects select {
-  max-width: 100%;
-  min-height: 2.2rem;
-  border: 1px solid transparent;
-  font-size: 0.84rem;
-  font-weight: 650;
-  border-radius: 3px;
-  background-color: transparent;
-}
-.calendar-selects select:hover { background: var(--paper); border-color: var(--line); }
-.calendar-dates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.17rem; text-align: center; margin-block: 0.6rem; }
-.calendar-dates abbr { color: var(--quiet); font-size: 0.68rem; font-weight: 700; padding-block: 0.4rem; text-decoration: none; }
-.calendar-day {
-  position: relative;
-  min-height: 2.2rem;
-  min-width: 0;
-  font-size: 0.82rem;
-  font-variant-numeric: tabular-nums;
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: 3px;
-  padding: 0 0 0.18rem;
-}
-.calendar-day:hover { border-color: var(--rule); }
-.calendar-day.has-activity { background: var(--complete-wash); font-weight: 750; }
-.calendar-day.has-activity:has(.in_progress) { background: var(--progress-wash); }
-.calendar-day[aria-pressed="true"] { border-color: var(--accent); font-weight: 750; box-shadow: inset 0 0 0 1px var(--accent); }
-.calendar-day[aria-current="date"] { text-decoration: underline; text-underline-offset: 0.12em; }
-.day-statuses { position: absolute; inset: auto 0 0.18rem; display: flex; justify-content: center; gap: 0.13rem; }
-.day-statuses .status-dot { width: 0.23rem; height: 0.23rem; }
-.calendar-legend { list-style: none; padding: 0; margin: 0.58rem 0 0.9rem; display: flex; flex-wrap: wrap; gap: 0.35rem 0.8rem; color: var(--quiet); font-size: 0.72rem; }
-.calendar-legend li { display: inline-flex; align-items: center; gap: 0.3rem; }
-.calendar-foot { display: flex; justify-content: space-between; gap: 0.45rem; border-top: 1px solid var(--line); padding-top: 0.55rem; color: var(--quiet); font-size: 0.76rem; }
-.calendar-foot abbr { text-decoration: none; }
 
 .lesson-header { padding-block: 2rem 1.75rem; border-bottom: 1px solid var(--rule); }
 .back-link { font-size: 0.85rem; font-weight: 650; text-decoration-thickness: 1px; }

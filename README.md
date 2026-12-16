@@ -39,7 +39,3 @@ npm run preview
 ```
 
 The production preview is served under `/cyr-engineering-journal/` on the URL printed by Vite. It uses `content/lessons/`, `content/ledger.json` and `content/overview.json`. Lesson links use URL fragments so GitHub Pages can serve them directly from the same static entry page.
-
-## Classroom backdrop
-
-[Classroom chalkboard](src/assets/classroom-chalkboard.jpg) was made with the built-in ImageGen tool. The prompt requested a straight-on, edge-to-edge photograph of an empty evergreen slate chalkboard, with subtle erased chalk, soft window light, and no lettering or objects. The frontend applies the blue hue.

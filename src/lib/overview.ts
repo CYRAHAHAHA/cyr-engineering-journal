@@ -54,4 +54,3 @@ export const overviewContent: OverviewContent = {
   ...source,
   assessmentHistory: Array.from(uniqueSnapshots.values()).sort((a, b) => b.date.localeCompare(a.date)),
 };
-export const overviewIsFixture = preview;

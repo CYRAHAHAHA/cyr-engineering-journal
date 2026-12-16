@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useState } from 'react';
 import { displayDate } from '../lib/dates';
 import type { OverviewContent, AssessmentSnapshot } from '../lib/overview';
 import type { Lesson } from '../lib/content';
@@ -70,8 +70,8 @@ function KnowledgeLandscape({ data, lessons }: { data: OverviewContent; lessons:
     <header className="overview-side-heading"><p className="overview-eyebrow">Knowledge landscape</p><h2>How your knowledge connects</h2><p>Explored topics, not a mastery score.</p></header>
     {data.knowledgeNodes.length > 0 ? <>
       <div className="knowledge-map" role="group" aria-label="Select a topic to explore its connections">
-        {data.knowledgeNodes.map((node, index) => <button type="button" key={node.id} aria-pressed={selectedId === node.id}
-          style={{ '--node-index': index } as CSSProperties} onClick={() => setSelectedId(node.id)}>{node.label}</button>)}
+        {data.knowledgeNodes.map((node) => <button type="button" key={node.id} aria-pressed={selectedId === node.id}
+          onClick={() => setSelectedId(node.id)}>{node.label}</button>)}
       </div>
       {selected && <section className="knowledge-connections" aria-live="polite">
         <h3>{selected.label}</h3>
