@@ -18,19 +18,55 @@
   "relatedLessonIds": [],
   "summary": "Link-layer identity and broadcast allow discovery before IP assignment. DHCP negotiates a lease and supplies IP, subnet, gateway and DNS configuration. The initial IPv4 discovery can use 0.0.0.0 and broadcast destination.",
   "transcriptCompleteness": "partial",
-  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
+  "transcriptNotes": "Expanded chronological record from available historical learning evidence. Original quotations are marked verbatim; other entries are historical summaries or reconstructed technical explanations, not original transcript. Individual message dates are null where unavailable. Not a complete transcript.",
   "messages": [
     {
       "id": "007-001",
+      "date": "2026-12-08",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "A brand-new laptop joins Wi-Fi without an IP, router address, network range or DNS server address. How could it acquire the information necessary to load google.com?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "007-002",
       "date": "2026-12-16",
       "role": "student",
       "kind": "answer",
       "format": "markdown",
-      "content": "There has to be some kind of identity, inherent to the laptop itself right?",
+      "content": "From first principles, let’s see\nI’d like to first separate the concept of what ‘the laptop needs’ or ‘not knowing the addrsss of any device it needs to communicate with’\nThe very first step is, connecting to a wifi. The wifi knows its own ip address. The wifi is open to external connection.\nThere has to be some kind of identity, inherent to the laptop itself right? Even if the laptop didn’t know it’s own identity, it doesn’t matter, because the wifi it connects to, will assign our laptop as the source, via the same mapping table.\nAnd that’s all that’s required. Instead of depending on a laptop’s ip address mapped isnide the router’s mapping, it could just be this made up arbitrary value, relevant to the value that’s inherent to the laptop. What this inherent value is, I don’t know, but there has to be something",
       "provenance": "verbatim"
     },
     {
-      "id": "007-002",
+      "id": "007-003",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "How would a laptop with identifier ABC123 send its first message to an IP allocation service when it does not know the service's identifier?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "007-004",
+      "date": "2026-12-16",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "I am a little confused. I’m not sure what the problem here really is.\n\nOh I get it now. There’s a service out there somewhere that actually assigns this fresh machine abc123 an ip address it can own\n\nSo either it’s a value already prepared, mapped to abc123, or more likely, just something that’s dynamically created according to certain factors like geography etc. so more and more devices can be connected and receive an ip address without the system inherently ‘mapping’ them like a dictionary.\n\nSo the very first message would probably follow some sort of standard, the message could be ‘helpppp I got no ip address please give me one’, addressed to like a ‘no ip address helpline. This gets sent to the router, and the router would know where to pass on this request to reach this ‘no ip address helpline’",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "007-005",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "How can two new laptops reach the helpline without knowing the router address? How can the reply reach the correct laptop?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "007-006",
       "date": "2026-12-16",
       "role": "student",
       "kind": "answer",
@@ -39,13 +75,49 @@
       "provenance": "verbatim"
     },
     {
-      "id": "007-003",
+      "id": "007-007",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Could everyone in the classroom hear the request, with only the responsible teacher responding? Does every message need a specific recipient?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "007-008",
       "date": "2026-12-16",
       "role": "student",
       "kind": "answer",
       "format": "markdown",
       "content": "No it doesn’t, the message can be passed\n\nEach decision is either\n\n1) can I help you\n2) let me pass it on (intelligently, somewhat, definitely not randomly)",
       "provenance": "verbatim"
+    },
+    {
+      "id": "007-009",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What if a reserved destination identifier means everyone on the local network? How could the service reply to a laptop without an IP?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "007-010",
+      "date": "2026-12-16",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "I have no idea how an identifier that means ‘everyone on this network’ can be useful. Why would the clustered information be useful?\n\nBut if say, the ip assignment service is actually connected to every device somehow with a special destination that every device knows, then maybe the laptop can just by default, call that special destination?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "007-011",
+      "date": "2026-12-16",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "Broadcast is delivery to all local recipients, not aggregation of their information. A MAC address identifies a network interface on the link and may be randomized. Ethernet broadcast uses FF:FF:FF:FF:FF:FF; IPv4 limited broadcast uses 255.255.255.255. DHCP Discover can use source IP 0.0.0.0 and UDP ports 68 to 67. The server offers an address, the client requests an offer, and the server acknowledges a lease (DORA). Transaction and client identifiers correlate replies; delivery may be broadcast or link-layer unicast as appropriate. DHCP provides subnet mask, gateway, DNS and lease information from a configured pool, not geography. The lease database is distinct from NAT state. Wi-Fi association and DHCP bootstrap subsequent ARP, DNS, routing, TLS and HTTP; exact order depends on caching and destination. Inspect configuration with ipconfig /all. Next lesson: how a host selects a direct destination versus gateway.",
+      "provenance": "reconstructed_explanation"
     }
   ],
   "learningOutcomes": {
