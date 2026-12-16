@@ -1,0 +1,16 @@
+{
+  "revision": -7,
+  "date": "2026-11-30",
+  "basedOn": "Retrospective assessment through lesson 001; written 2026-12-17 from historical learning records, not a contemporaneous report",
+  "title": "Establishing a baseline",
+  "assessment": "The student demonstrated practical familiarity with npm, Node, package.json scripts and local server addresses. He identified the relationship between the working directory and project execution, and recognized that a local application listens at an address and port. However, the evidence does not yet establish independent understanding of how the shell locates an executable, how the runtime starts, how the framework requests an operating-system socket, or how the browser receives and renders a response.\n\nThe initial lesson supplied a technical explanation before extended probing, so it would be premature to infer either mastery or inability from omissions in the answer. The student subsequently requested a more demanding method in which follow-up questions reveal gaps before the explanation is given. This preference provides a useful foundation for future assessment: the objective is causal understanding, not recall of terminology.\n\nThe next priority is to distinguish installed software from running processes and investigate the responsibilities of the runtime, framework and operating system. Future lessons should use changed constraints and failure scenarios to establish which parts of the student's mental model can be applied independently.",
+  "strengths": [
+    "Practical development vocabulary",
+    "Recognising script and listener relationships"
+  ],
+  "developmentAreas": [
+    "Runtime and OS boundaries",
+    "Independent causal explanation"
+  ],
+  "focus": "Establish evidence of causal understanding beyond familiar development commands."
+}
