@@ -1,13 +1,283 @@
 {
   "schemaVersion": 1,
-  "latestAssessment": null,
-  "milestones": [],
-  "reasoningPatterns": [],
-  "knowledgeNodes": [],
-  "knowledgeEdges": [],
-  "derivedDiscoveries": [],
-  "outstandingQuestions": [],
-  "futureDirections": [],
-  "completedLessonCount": null,
-  "linkedLessonTitles": {}
+  "milestones": [
+    {
+      "lessonId": "001",
+      "date": "2026-11-30",
+      "title": "From code to execution",
+      "description": "Began investigating what happens between running a command and a browser rendering an application."
+    },
+    {
+      "lessonId": "002",
+      "date": "2026-12-01",
+      "title": "Files are not processes",
+      "description": "Independently distinguished installed software from its running instance and questioned how the operating system manages execution."
+    },
+    {
+      "lessonId": "003",
+      "date": "2026-12-02",
+      "title": "Indexing the index",
+      "description": "Proposed hierarchical lookup structures when a single index became too large to fit into memory."
+    },
+    {
+      "lessonId": "004",
+      "date": "2026-12-04",
+      "title": "Coordination requires shared authority",
+      "description": "Recognised that concurrent backend instances must coordinate through the authoritative database."
+    },
+    {
+      "lessonId": "005",
+      "date": "2026-12-06",
+      "title": "Recovery requires prior information",
+      "description": "Reasoned towards recording recovery information before acknowledging a successful transaction."
+    },
+    {
+      "lessonId": "006",
+      "date": "2026-12-07",
+      "title": "Connections are maintained through state",
+      "description": "Derived reversible network mappings, persistent connections and time-limited DNS caching."
+    },
+    {
+      "lessonId": "007",
+      "date": "2026-12-16",
+      "title": "Identity precedes addressing",
+      "description": "Recognised the need for device identity before IP allocation and conceptualised a discovery service."
+    }
+  ],
+  "latestAssessment": {
+    "revision": 1,
+    "date": "2026-12-17",
+    "basedOn": "Seven completed lessons; historical learning ledger and available excerpts, not complete transcripts",
+    "title": "The learner so far",
+    "assessment": "The student demonstrates a consistent inclination towards first-principles reasoning. When presented with unfamiliar technical problems, he typically attempts to construct a logically coherent system rather than recall an existing implementation. This has led him to independently derive concepts resembling hierarchical database indexes, shared concurrency control, persistent network connections and dynamic address allocation.\n\nA particularly notable strength is his ability to identify relationships between system components. He frequently recognises the need for mappings, authoritative sources of information and coordination mechanisms. His reasoning about database locks and DNS delegation demonstrates an emerging understanding of distributed systems.\n\nHowever, a recurring limitation is the tendency to explain a system through an abstraction that itself requires further explanation. Statements suggesting that the operating system knows when a process has crashed, or that a network knows where to forward a request, reveal opportunities to investigate the mechanisms beneath these responsibilities.\n\nThe student appears more comfortable reasoning about logical system design than about the underlying physical and computational mechanisms. Hardware-level synchronisation, operating system resource management, durable storage and local network communication have required more substantial guidance.\n\nImportantly, he actively challenges explanations that do not satisfy his causal understanding. He is willing to acknowledge uncertainty and frequently attempts alternative solutions when an initial hypothesis is challenged.\n\nThe recommended direction is to strengthen his understanding of system boundaries, investigate how abstractions are implemented, and periodically revisit previously introduced concepts through unfamiliar scenarios. His ability to independently apply these concepts will provide stronger evidence of development than the number of topics completed.\n\nThese observations are initial, based on seven lessons, and are not definitive judgments. As more evidence accumulates, I will revisit these patterns, record improvements and preserve earlier revisions so changes in your reasoning remain visible. The aim is to document development, not simply the number of topics covered.",
+    "strengths": [
+      "First-principles reasoning",
+      "Recognising shared authority",
+      "Hierarchical thinking"
+    ],
+    "developmentAreas": [
+      "Hardware and OS boundaries",
+      "Physical communication mechanisms",
+      "Verifying causal assumptions"
+    ],
+    "focus": "Transitioning from reasoning about what systems must accomplish to understanding how they actually accomplish it."
+  },
+  "reasoningPatterns": [
+    {
+      "id": "hierarchical-thinking",
+      "title": "Hierarchical thinking",
+      "description": "You naturally break large problems into smaller layers of organisation.",
+      "evidence": "Database indexing and DNS hierarchy",
+      "lessonIds": [
+        "003",
+        "006"
+      ]
+    },
+    {
+      "id": "shared-authority",
+      "title": "Seeking authoritative sources",
+      "description": "You recognise when multiple independent systems need a shared source of truth or coordination mechanism.",
+      "evidence": "Database locks and IP address allocation",
+      "lessonIds": [
+        "004",
+        "007"
+      ]
+    },
+    {
+      "id": "mappings",
+      "title": "Reasoning through mappings",
+      "description": "You often model systems as relationships between identifiers, addresses, locations and responsibilities.",
+      "evidence": "Indexes, NAT tables and device identity",
+      "lessonIds": [
+        "003",
+        "006",
+        "007"
+      ]
+    },
+    {
+      "id": "abstraction-boundaries",
+      "title": "Stopping at an abstraction boundary",
+      "description": "You can identify what a component must accomplish before establishing how it accomplishes it.",
+      "evidence": "Process crash detection, durable writes and network discovery",
+      "lessonIds": [
+        "002",
+        "005",
+        "007"
+      ]
+    },
+    {
+      "id": "causal-challenge",
+      "title": "Challenging incomplete explanations",
+      "description": "You question explanations that describe behaviour without establishing its underlying cause.",
+      "evidence": "Operating system crash detection",
+      "lessonIds": [
+        "002"
+      ]
+    }
+  ],
+  "knowledgeNodes": [
+    {
+      "id": "runtime",
+      "label": "Runtime & localhost",
+      "lessonIds": [
+        "001"
+      ]
+    },
+    {
+      "id": "processes",
+      "label": "OS processes",
+      "lessonIds": [
+        "002"
+      ]
+    },
+    {
+      "id": "indexes",
+      "label": "Database indexes",
+      "lessonIds": [
+        "003"
+      ]
+    },
+    {
+      "id": "concurrency",
+      "label": "Concurrency",
+      "lessonIds": [
+        "004"
+      ]
+    },
+    {
+      "id": "durability",
+      "label": "Durability",
+      "lessonIds": [
+        "005"
+      ]
+    },
+    {
+      "id": "networking",
+      "label": "Cloudflare & DNS",
+      "lessonIds": [
+        "006"
+      ]
+    },
+    {
+      "id": "dhcp",
+      "label": "DHCP",
+      "lessonIds": [
+        "007"
+      ]
+    }
+  ],
+  "knowledgeEdges": [
+    {
+      "from": "runtime",
+      "to": "processes",
+      "label": "execution"
+    },
+    {
+      "from": "processes",
+      "to": "concurrency",
+      "label": "coordination"
+    },
+    {
+      "from": "indexes",
+      "to": "concurrency",
+      "label": "database"
+    },
+    {
+      "from": "concurrency",
+      "to": "durability",
+      "label": "transactions"
+    },
+    {
+      "from": "networking",
+      "to": "dhcp",
+      "label": "addressing"
+    },
+    {
+      "from": "processes",
+      "to": "networking",
+      "label": "services"
+    }
+  ],
+  "derivedDiscoveries": [
+    {
+      "discovery": "Index the index",
+      "concept": "Hierarchical indexing",
+      "lessonIds": [
+        "003"
+      ]
+    },
+    {
+      "discovery": "Lock the shared database row",
+      "concept": "Row-level concurrency control",
+      "lessonIds": [
+        "004"
+      ]
+    },
+    {
+      "discovery": "Preserve recovery information before responding",
+      "concept": "Write-ahead logging principles",
+      "lessonIds": [
+        "005"
+      ]
+    },
+    {
+      "discovery": "Reversible router mappings",
+      "concept": "Network address translation",
+      "lessonIds": [
+        "006"
+      ]
+    },
+    {
+      "discovery": "Maintain a connection for future communication",
+      "concept": "Persistent bidirectional connections",
+      "lessonIds": [
+        "006"
+      ]
+    },
+    {
+      "discovery": "Time-limit cached DNS information",
+      "concept": "TTL",
+      "lessonIds": [
+        "006"
+      ]
+    },
+    {
+      "discovery": "A no-IP-address helpline",
+      "concept": "DHCP discovery service",
+      "lessonIds": [
+        "007"
+      ]
+    }
+  ],
+  "outstandingQuestions": [
+    {
+      "title": "Transaction session identity",
+      "question": "How does PostgreSQL know which statements belong to the same transaction across concurrent backend instances?",
+      "lessonId": "004"
+    },
+    {
+      "title": "Durable storage",
+      "question": "Can you explain why reading back a value does not guarantee persistence?",
+      "lessonId": "005"
+    },
+    {
+      "title": "Local packet delivery",
+      "question": "How does a machine determine whether to send a packet directly or through its gateway?",
+      "lessonId": "007"
+    }
+  ],
+  "futureDirections": [
+    "Subnet masks & ARP",
+    "Domain registration, nameservers and Cloudflare DNS configuration"
+  ],
+  "completedLessonCount": 7,
+  "linkedLessonTitles": {
+    "001": "Following a request to localhost",
+    "002": "What happens when a process starts?",
+    "003": "Why an index changes a query plan",
+    "004": "Concurrency and database transactions",
+    "005": "Database durability and crash recovery",
+    "006": "Cloudflare Tunnel, NAT and reverse proxies",
+    "007": "DHCP and network bootstrapping"
+  }
 }
