@@ -21,9 +21,163 @@
     "004"
   ],
   "summary": "## Ports and connection identity\n\nA client application such as Chrome can receive data through a socket without running a server. The operating system assigns its outgoing connection a local ephemeral port. A TCP connection is identified by source IP, source port, destination IP and destination port. Add the transport protocol when distinguishing TCP from UDP and the values form the five-tuple used to identify network traffic and associate packets with the right socket.\n\n## NAT and stateful firewalls\n\nThe proposed reversible mapping from an internal address and port to a public address and port is Network Address Translation, specifically Network Address and Port Translation (NAPT), also called PAT. A router keeps mappings so return packets can be sent to the originating device. NAT changes network and transport headers, not the encrypted HTTP payload.\n\nNAT translates addresses. Routing chooses where packets go. A stateful firewall decides which traffic is permitted, often allowing return traffic associated with an established outbound connection while rejecting unsolicited inbound traffic. These mechanisms work at different layers.\n\n## Cloudflare Tunnel and reverse proxies\n\nThe cloudflared connector establishes authenticated, long-lived outbound connections to Cloudflare, typically using QUIC or HTTP/2. The home router permits the corresponding return traffic. Cloudflare can then deliver requests through the established tunnel without a visitor connecting directly to the home machine or requiring a forwarded home-router port.\n\nThere are three communication legs: the visitor’s browser to Cloudflare, cloudflared to Cloudflare, and cloudflared to the local application. Cloudflare acts as a reverse proxy because it receives application requests and forwards them to a service over a separate connection. It can also apply hostname routing and services such as authentication, rate limiting, caching and load balancing.\n\n## DNS and deployment\n\nDNS resolves a name to an address. Packet routing carries traffic to that address after resolution. With a Cloudflare Tunnel, public DNS generally directs visitors to Cloudflare infrastructure rather than the home IP. Tunnel authentication secures the connector-to-Cloudflare relationship. Visitor authentication is separate and must be configured through Cloudflare Access or the application.\n\nA tunnel can avoid port forwarding, accommodate a changing home IP, keep the home IP from direct visitor connections, support public TLS and route hostnames to different local services. The host computer still needs to be running and online. A tunnel alone does not make an application private or authenticated.\n\n## Inspecting the underlying connections\n\nOn Ubuntu, ss commands can list TCP connections and UDP sockets. You can inspect cloudflared sockets and connection states. Depending on whether the connector uses QUIC or HTTP/2, its tunnel may appear as UDP or TCP.",
-  "transcriptCompleteness": "summary_only",
-  "transcriptNotes": "Historical lesson summary and learning ledger; full original dialogue unavailable.",
-  "messages": [],
+  "transcriptCompleteness": "partial",
+  "transcriptNotes": "Expanded chronological record from available historical learning evidence. Original quotations are marked verbatim; other entries are historical summaries or reconstructed technical explanations, not original transcript. Individual message dates are null where unavailable. Not a complete transcript.",
+  "messages": [
+    {
+      "id": "006-001",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "A FastAPI server runs on a Windows laptop in WSL at localhost:8080. The home router blocks unsolicited incoming traffic and the public IP changes. How does a Cloudflare Tunnel let a remote friend receive JSON over HTTPS?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-002",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Recognized DNS name resolution but initially thought Cloudflare bypassed the router by configuring a publicly reachable listener on the home OS.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-003",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "How does the home router distinguish a legitimate Google response from unsolicited traffic and deliver it to the right device?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-004",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Proposed an identifier inside the response payload.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-005",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "HTTPS encrypts the payload; two devices share the same public IP. How could the router distinguish them?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-006",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Derived reversible translation of source identity and a router-maintained mapping.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-007",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "How could client ports help when there is only one public IP?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "006-008",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Oh, ports can be opened only at the point of request, used to inform the identity of the original source device, from the, router!!",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-009",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "cloudflared established an outbound connection ten minutes ago. How can a new visitor request arrive without opening an unsolicited inbound connection?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "006-010",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "An established network connection can remain open for an established port on that router, like a websocket would. It would simply remember whichever the inbound connection was from, and outbound to it after the response. But on our router, it’s just returning it to the cloudflare seevrer The cloudflare server then serves as this separate ‘router’ that remembers the inbound connection, to return the response to",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-011",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "NAT/PAT translates source addresses and ports and maintains connection mappings; stateful firewall rules permit associated return traffic. All home traffic still traverses the router. cloudflared initiates authenticated persistent connections to Cloudflare using QUIC or HTTP/2. There are separate browser–Cloudflare, Cloudflare–cloudflared and cloudflared–application communication legs. Cloudflare is a reverse proxy, not the home router. DNS points visitors to Cloudflare, while hostname routing associates requests with an active tunnel. Tunnel authentication is distinct from visitor authentication.",
+      "provenance": "reconstructed_explanation"
+    },
+    {
+      "id": "006-012",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "Initially thought the router was only involved in establishing a connection, then explored public IP plus translated port as the external identity.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-013",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "clarification",
+      "format": "markdown",
+      "content": "Every packet still traverses the router. NAT mappings are per flow, not simply per device. Cloudflare associates hostnames with tunnel identities and active connections; the OS delivers packets to cloudflared sockets.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-014",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "Proposed a geographically structured DNS hierarchy, then reasoned that a new domain is a leaf and parents only need direct child information.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-015",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "clarification",
+      "format": "markdown",
+      "content": "DNS hierarchy follows domain suffixes; IP routing follows network prefixes. They are distinct. Delegation points resolvers towards authoritative nameservers.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-016",
+      "date": "2026-12-07",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "Independently proposed changing the parent delegation when migrating DNS providers, reactive cache invalidation, then time-limited caching and keeping old service alive during migration.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "006-017",
+      "date": "2026-12-07",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "TTL bounds cache lifetime. Lower TTL before a migration and wait for the previous TTL to expire; overlap old and new services and verify. Parent delegation TTL is separate from record TTL.",
+      "provenance": "reconstructed_explanation"
+    }
+  ],
   "learningOutcomes": {
     "independentlyRecalled": [
       "DNS maps names to IP addresses.",
