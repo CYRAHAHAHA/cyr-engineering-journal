@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "002",
+  "title": "What happens when a process starts?",
+  "status": "completed",
+  "startedAt": "2026-12-01",
+  "completedAt": "2026-12-01",
+  "activityDates": [
+    "2026-12-01"
+  ],
+  "timezone": "Asia/Singapore",
+  "topics": [
+    "Processes",
+    "Operating systems"
+  ],
+  "relatedLessonIds": [],
+  "summary": "Installed files persist independently of running processes. The kernel tracks process identity and resources, handles exits and exceptions, and releases sockets. Process supervision is distinct from application health.",
+  "transcriptCompleteness": "summary_only",
+  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
+  "messages": [],
+  "learningOutcomes": {
+    "independentlyRecalled": [
+      "Files versus running instances",
+      "OS responsibility for cleanup"
+    ],
+    "independentlyDerived": [],
+    "promptAssisted": [
+      "Kernel awareness without application cooperation"
+    ],
+    "explicitlyTaught": [
+      "PID, signals, exceptions, supervision"
+    ],
+    "misconceptionsAddressed": [],
+    "unexaminedAbstractions": [],
+    "introducedNotVerified": [
+      "PID, signals, exceptions, supervision"
+    ],
+    "outstandingQuestions": [
+      "Process health versus existence"
+    ]
+  },
+  "performanceReport": "You independently distinguished files from running instances and reasoned that the OS must reclaim resources without application cooperation. Your challenge about abrupt crashes exposed an important gap: how the kernel learns about failures. Initial polling and memory-zero hypotheses were revised through discussion of exceptions and signals. Revisit process lifecycle and health checks in a deployment scenario."
+}
