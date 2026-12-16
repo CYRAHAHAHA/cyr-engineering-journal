@@ -16,9 +16,109 @@
   ],
   "relatedLessonIds": [],
   "summary": "Write-ahead logging records recovery information before data pages are flushed. Durable commit requires appropriate storage synchronization; reading from a cache is not proof of persistence. Recovery uses log records and page sequence information.",
-  "transcriptCompleteness": "summary_only",
-  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
-  "messages": [],
+  "transcriptCompleteness": "partial",
+  "transcriptNotes": "Expanded chronological record from available historical learning evidence. Original quotations are marked verbatim; other entries are historical summaries or reconstructed technical explanations, not original transcript. Individual message dates are null where unavailable. Not a complete transcript.",
+  "messages": [
+    {
+      "id": "005-001",
+      "date": "2026-12-06",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "A PostgreSQL email update succeeds and returns JSON, then power fails. How can the database recover consistently?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "005-002",
+      "date": "2026-12-06",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Proposed storing recovery information before acknowledging success and rerunning incomplete changes after restart.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "005-003",
+      "date": "2026-12-06",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "If a deposit adds $100, how can replay avoid adding it twice after a crash?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "005-004",
+      "date": "2026-12-06",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Proposed recording completion and original versus expected values.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "005-005",
+      "date": "2026-12-06",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What if power fails between writing the balance and writing its completion marker?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "005-006",
+      "date": "2026-12-06",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Yes it’s more about the order, we can use the end of transaction A as the definite information that B will depend on for creating the similar system to update its own write transaction",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "005-007",
+      "date": "2026-12-06",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "What if the OS reports a successful write before the SSD physically persists it?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "005-008",
+      "date": "2026-12-06",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Maybe reading the database itself to prove that is there first, before responding anything?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "005-009",
+      "date": "2026-12-06",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "A read can return the new value from RAM while the SSD still has the old value. What additional operation would guarantee persistence?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "005-010",
+      "date": "2026-12-06",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Wow this is really beyond me I didn’t know we could build on things other than read and write, aren’t they the most fundamental operations already?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "005-011",
+      "date": "2026-12-06",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "System calls include open, read, write, fsync, close and mmap. Writes may enter the OS page cache as dirty pages before reaching storage. PostgreSQL writes WAL before flushing corresponding data pages; a durable commit normally requires the commit record to be flushed before acknowledgement. Recovery uses WAL records, page LSNs and transaction visibility information. Checkpoints limit recovery work; group commit amortizes synchronization costs. Reading cached data is not evidence of persistence. Disabling synchronous_commit changes the durability guarantee.",
+      "provenance": "reconstructed_explanation"
+    }
+  ],
   "learningOutcomes": {
     "independentlyRecalled": [
       "Recovery information before acknowledgement"
