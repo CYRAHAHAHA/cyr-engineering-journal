@@ -16,8 +16,36 @@
   "relatedLessonIds": [],
   "summary": "The npm script invokes a runtime and framework which opens a listening socket through the OS. A browser connects over loopback and exchanges HTTP requests and responses.",
   "transcriptCompleteness": "summary_only",
-  "transcriptNotes": "Historical learning ledger and available conversation excerpts; dates reflect recorded lesson boundaries, not an exhaustive activity log. Full original transcript unavailable in this import.",
-  "messages": [],
+  "transcriptNotes": "Expanded chronological record from available historical learning evidence. Original quotations are marked verbatim; other entries are historical summaries or reconstructed technical explanations, not original transcript. Individual message dates are null where unavailable. Not a complete transcript.",
+  "messages": [
+    {
+      "id": "001-001",
+      "date": "2026-11-30",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "Trace what happens from npm run dev until the browser renders localhost:3000.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "001-002",
+      "date": "2026-11-30",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Identified npm as installed alongside Node, package.json as the script mapping, the working directory as the project root, and localhost:3000 as a listener on 127.0.0.1.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "001-003",
+      "date": "2026-11-30",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "The shell resolves npm through PATH. npm reads package.json and invokes the dev script, exposing local dependency executables through node_modules/.bin. Node executes the framework code; the framework asks the OS to bind and listen on a socket. The browser connects over loopback, exchanges HTTP messages, and renders the returned resources. Installed dependencies remain on disk independently of the running process. The original lesson gave the explanation before adaptive probes; later lessons adopted the three-probe minimum.",
+      "provenance": "reconstructed_explanation"
+    }
+  ],
   "learningOutcomes": {
     "independentlyRecalled": [
       "Script mapping and local listener"
