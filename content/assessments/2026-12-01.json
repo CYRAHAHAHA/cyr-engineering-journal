@@ -1,0 +1,16 @@
+{
+  "revision": -6,
+  "date": "2026-12-01",
+  "basedOn": "Retrospective assessment through lesson 002; written 2026-12-17 from historical learning records, not a contemporaneous report",
+  "title": "Questioning underlying mechanisms",
+  "assessment": "Across the first two lessons, the student has demonstrated practical familiarity with application development and an emerging distinction between software stored on disk and software executing as a process. He independently proposed background execution and remote deployment as ways to keep a service running beyond a terminal session.\n\nThe most revealing exchange concerned abrupt process termination. The student recognized that the operating system must reclaim networking resources even when the application cannot cooperate, but initially proposed polling or memory becoming zero as the mechanism. Rather than accepting a statement that the operating system handles cleanup, he challenged the explanation and sought the underlying causal event. This is a useful learning habit because it exposes abstractions that might otherwise remain unexamined.\n\nThe tutor introduced kernel process records, system calls, exceptions, signals and supervision. These are introduced concepts, not yet independently demonstrated knowledge. The student's initial association between terminal existence and socket ownership also requires further testing. A useful future scenario would distinguish a process that has terminated from one that remains alive but unresponsive, and ask how a supervisor could detect each condition.\n\nThe developing pattern is an ability to identify component responsibilities, followed by uncertainty about how those responsibilities are implemented.",
+  "strengths": [
+    "Distinguishing files from processes",
+    "Challenging incomplete causal explanations"
+  ],
+  "developmentAreas": [
+    "Kernel event mechanisms",
+    "Process health and supervision"
+  ],
+  "focus": "Move from identifying OS responsibilities to explaining their mechanisms."
+}
