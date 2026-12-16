@@ -1,0 +1,30 @@
+import { messageLabels, preview, provenanceLabels, type Message } from '../lib/content';
+import { displayDate } from '../lib/dates';
+import { Markdown } from './Markdown';
+
+export function TranscriptMessages({ messages }: { messages: Message[] }) {
+  return (
+    <ol className="transcript">
+      {messages.map((message) => (
+        <li className={'message ' + message.role} key={message.id}>
+          <header className="message-header">
+            <span className="speaker">{message.role === 'tutor' ? 'Tutor' : 'Student'}</span>
+            <span>{messageLabels[message.kind]}</span>
+            {message.date && <time dateTime={message.date}>{displayDate(message.date)}</time>}
+          </header>
+          {!preview && message.provenance !== 'verbatim' && (
+            <p className="message-provenance">{provenanceLabels[message.provenance]}</p>
+          )}
+          <Markdown>{message.content}</Markdown>
+          {message.diagram && (
+            <figure className="diagram-replacement">
+              <figcaption><strong>{message.diagram.title}</strong><span>Diagram description</span></figcaption>
+              <Markdown>{message.diagram.description}</Markdown>
+              {message.diagram.textRepresentation && <pre>{message.diagram.textRepresentation}</pre>}
+            </figure>
+          )}
+        </li>
+      ))}
+    </ol>
+  );
+}

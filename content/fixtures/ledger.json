@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "journeyStartedAt": "2026-11-26",
+  "completedLessonIds": ["001", "002", "003"],
+  "currentPendingLesson": { "title": "Tracing a DNS lookup" },
+  "crossTopicConnections": [
+    {
+      "topics": ["Networking", "Processes"],
+      "description": "A local server is a process with a listening socket. Following a request connects the address you type with the program that receives it."
+    },
+    {
+      "topics": ["Databases", "Processes"],
+      "description": "A database query sets a server process to work. An execution plan describes how that work reaches rows and where time can be spent."
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "completedLessonIds": [
+    "006"
+  ],
+  "currentPendingLesson": null,
+  "crossTopicConnections": [
+    {
+      "topics": [
+        "Networking",
+        "Processes"
+      ],
+      "description": "A local server is a process with a listening socket. Following a request connects the address you type with the program that receives it."
+    },
+    {
+      "topics": [
+        "Networking",
+        "DNS"
+      ],
+      "description": "DNS resolves names to addresses. Routers forward packets after resolution."
+    },
+    {
+      "topics": [
+        "Networking",
+        "Security"
+      ],
+      "description": "Tunnel authentication secures the connector. Visitor authentication is a separate application or access-control decision."
+    }
+  ],
+  "independentlyDemonstratedKnowledge": [
+    "Derives mechanisms before knowing formal names, including indexing an index, persisting recovery information, and reversible address translation.",
+    "Uses established-connection analogies to reason about bidirectional network communication."
+  ],
+  "misconceptions": [
+    "Initially treated Cloudflare Tunnel as bypassing the physical router."
+  ],
+  "conceptsIntroducedNotVerified": [
+    "NAT/PAT and stateful firewall responsibilities.",
+    "TCP five-tuples and ephemeral ports.",
+    "Reverse proxies.",
+    "DNS resolution versus packet routing.",
+    "Tunnel authentication versus visitor authentication."
+  ],
+  "outstandingQuestions": [
+    "How do domain registration, nameservers and DNS records connect to a Cloudflare deployment?"
+  ],
+  "futureLearningTopics": [
+    "Domain registration, nameservers and Cloudflare DNS configuration"
+  ]
+}
