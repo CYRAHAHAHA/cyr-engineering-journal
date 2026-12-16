@@ -3,9 +3,11 @@
   "id": "006",
   "title": "Cloudflare Tunnel, NAT and reverse proxies",
   "status": "completed",
-  "startedAt": null,
-  "completedAt": null,
-  "activityDates": [],
+  "startedAt": "2026-12-07",
+  "completedAt": "2026-12-07",
+  "activityDates": [
+    "2026-12-07"
+  ],
   "timezone": "Asia/Singapore",
   "topics": [
     "Networking",
@@ -20,7 +22,7 @@
   ],
   "summary": "## Ports and connection identity\n\nA client application such as Chrome can receive data through a socket without running a server. The operating system assigns its outgoing connection a local ephemeral port. A TCP connection is identified by source IP, source port, destination IP and destination port. Add the transport protocol when distinguishing TCP from UDP and the values form the five-tuple used to identify network traffic and associate packets with the right socket.\n\n## NAT and stateful firewalls\n\nThe proposed reversible mapping from an internal address and port to a public address and port is Network Address Translation, specifically Network Address and Port Translation (NAPT), also called PAT. A router keeps mappings so return packets can be sent to the originating device. NAT changes network and transport headers, not the encrypted HTTP payload.\n\nNAT translates addresses. Routing chooses where packets go. A stateful firewall decides which traffic is permitted, often allowing return traffic associated with an established outbound connection while rejecting unsolicited inbound traffic. These mechanisms work at different layers.\n\n## Cloudflare Tunnel and reverse proxies\n\nThe cloudflared connector establishes authenticated, long-lived outbound connections to Cloudflare, typically using QUIC or HTTP/2. The home router permits the corresponding return traffic. Cloudflare can then deliver requests through the established tunnel without a visitor connecting directly to the home machine or requiring a forwarded home-router port.\n\nThere are three communication legs: the visitor’s browser to Cloudflare, cloudflared to Cloudflare, and cloudflared to the local application. Cloudflare acts as a reverse proxy because it receives application requests and forwards them to a service over a separate connection. It can also apply hostname routing and services such as authentication, rate limiting, caching and load balancing.\n\n## DNS and deployment\n\nDNS resolves a name to an address. Packet routing carries traffic to that address after resolution. With a Cloudflare Tunnel, public DNS generally directs visitors to Cloudflare infrastructure rather than the home IP. Tunnel authentication secures the connector-to-Cloudflare relationship. Visitor authentication is separate and must be configured through Cloudflare Access or the application.\n\nA tunnel can avoid port forwarding, accommodate a changing home IP, keep the home IP from direct visitor connections, support public TLS and route hostnames to different local services. The host computer still needs to be running and online. A tunnel alone does not make an application private or authenticated.\n\n## Inspecting the underlying connections\n\nOn Ubuntu, ss commands can list TCP connections and UDP sockets. You can inspect cloudflared sockets and connection states. Depending on whether the connector uses QUIC or HTTP/2, its tunnel may appear as UDP or TCP.",
   "transcriptCompleteness": "summary_only",
-  "transcriptNotes": "Based on the supplied lesson summary and teacher assessment. The original conversation transcript and lesson date were not included.",
+  "transcriptNotes": "Historical lesson summary and learning ledger; full original dialogue unavailable.",
   "messages": [],
   "learningOutcomes": {
     "independentlyRecalled": [
@@ -31,7 +33,8 @@
       "Correlating outgoing connections with returning traffic.",
       "Reversible network address translation.",
       "Router-maintained mappings.",
-      "Cloudflare as an intermediary coordinating separate connections."
+      "Cloudflare as an intermediary coordinating separate connections.",
+      "DNS parent delegation and time-limited caching with overlapping migration."
     ],
     "promptAssisted": [
       "Client-side ephemeral ports."
