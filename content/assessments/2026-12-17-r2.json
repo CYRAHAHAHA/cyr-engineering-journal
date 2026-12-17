@@ -1,0 +1,66 @@
+{
+  "revision": 2,
+  "date": "2026-12-17",
+  "basedOn": "Eight completed lessons through Dec 17, verified available learner dialogue, the self-requested 18-question retrieval quiz and supplementary WAN/routing probes. Tutor text is partially reconstructed; historical report cards remain unchanged.",
+  "assessmentType": "contemporaneous",
+  "evaluatedThrough": "2026-12-17",
+  "coveredLessonIds": [
+    "001",
+    "002",
+    "003",
+    "004",
+    "005",
+    "006",
+    "007",
+    "008"
+  ],
+  "evidenceReferences": [
+    {
+      "lessonId": "003",
+      "description": "Proposed indexing an index when an index no longer fit into memory."
+    },
+    {
+      "lessonId": "004",
+      "description": "Placed exclusive coordination in the shared authoritative database."
+    },
+    {
+      "lessonId": "005",
+      "description": "Proposed recording transaction recovery information ahead of acknowledgement; persistence semantics still unverified."
+    },
+    {
+      "lessonId": "006",
+      "description": "Derived port mapping, connection persistence and DNS cache expiry."
+    },
+    {
+      "lessonId": "007",
+      "description": "Derived a discovery service before knowing DHCP's implementation."
+    },
+    {
+      "lessonId": "008",
+      "description": "Reasoned toward the masked prefix, recalled changing frames in the quiz but forgot ARP; transferred DHCP to WAN and selected the most specific route with guidance."
+    }
+  ],
+  "changesSincePrevious": [
+    "Direct retrieval evidence now distinguishes remembered networking mechanisms from terms that only appeared in explanations.",
+    "Recognised independent local connectivity without ISP service and applied prior DHCP concepts to upstream configuration with prompting.",
+    "Identified the need for distributed routing reachability exchange; longest-prefix selection is guided, not yet independent."
+  ],
+  "remainingUncertainties": [
+    "ARP and the implementation of MAC/IP layer separation remain unresolved.",
+    "No evidence yet of TCP, UDP, TLS or NIC internals mastery.",
+    "Transaction session identity, pooling, durable writes and process lifecycle need spaced transfer checks."
+  ],
+  "title": "From logical models to layered mechanisms",
+  "assessment": "## Current impression\n\nAcross eight completed lessons, the student consistently attempts to derive systems from constraints rather than recite terminology. His strongest pattern is recognising the information a system would need before knowing the actual implementation: hierarchical indexes (003), database-side exclusivity (004), a recovery record (005), reversible network mappings and cache expiry (006), and discovery before addressing (007). These are promising causal intuitions, not evidence that the corresponding production mechanisms are mastered.\n\n## What has changed\n\nLesson 008 provided a more discriminating view because the student requested a retrieval quiz and continued into a fresh routing scenario. He independently suggested that a subnet mask reveals commonality, then worked toward preserving prefix bits after seeing concrete addresses. He recognised that trying local communication first creates ambiguous failures and additional network work after counterexamples. His questions about why MAC and IP coexist show a willingness to challenge a working abstraction rather than accept terminology alone.\n\nThe quiz exposed meaningful retention: he recalled DNS hierarchy, DHCP broadcast discovery, gateway fallback, NAT port mappings and the changing frame around an IP packet. He did not recall ARP. His initial belief that MAC addresses persist across routers, and later description of the distinction as hazy, demonstrate that recognition of words and recall of a diagram are not yet a complete mental model. TCP, UDP, TLS and NIC internals are not sufficiently studied to evaluate.\n\n## Transfer and development priorities\n\nHis strongest new evidence was transferring DHCP to the WAN-side router after the provisioning analogy, and recognising that local Wi-Fi can operate without an ISP. When given overlapping destination ranges, he selected the most specific route and proposed masking; he independently anticipated that routers exchange reachability information. BGP, autonomous systems and the control/data distinction were explained afterwards and remain unverified.\n\nI recommend consolidating link-level delivery before accelerating into more networking terminology. A first-frame scenario with an empty ARP cache and a switch learning MAC-to-port mappings would test the exact boundary that remains unclear. Then trace a packet through the OS driver and NIC, followed by TCP and TLS. The database curriculum remains important: revisit transaction identity and connection pooling, WAL, concurrency and query plans through concrete failure scenarios. The objective is increasingly independent transfer, not a bigger vocabulary or a numerical grade.",
+  "strengths": [
+    "Constructs causal designs from constraints, particularly mappings and hierarchical lookup.",
+    "Challenges ambiguous abstractions and acknowledges uncertainty explicitly.",
+    "Transfers previously encountered mechanisms when a new scenario reveals a familiar constraint."
+  ],
+  "developmentAreas": [
+    "Explain who owns each decision at a layer boundary, especially routing versus link delivery.",
+    "Retrieve ARP and distinguish directly connected routes from actual neighbor reachability.",
+    "Build transport, hardware/OS and durable-storage models; verify independently over time."
+  ],
+  "focus": "Consolidate local link-layer delivery and routing before adding transport mechanisms; alternate with spaced database transfer exercises."
+}

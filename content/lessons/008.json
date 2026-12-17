@@ -1,0 +1,678 @@
+{
+  "schemaVersion": 1,
+  "id": "008",
+  "title": "Subnet masks, ARP and next-hop routing",
+  "status": "completed",
+  "startedAt": "2026-12-17",
+  "completedAt": "2026-12-17",
+  "activityDates": [
+    "2026-12-17"
+  ],
+  "timezone": "Asia/Singapore",
+  "topics": [
+    "IPv4",
+    "Subnet masks",
+    "CIDR",
+    "ARP",
+    "MAC addresses",
+    "Ethernet",
+    "Routing tables",
+    "Longest prefix match",
+    "DHCP transfer",
+    "DNS",
+    "Networking layers",
+    "BGP introduction"
+  ],
+  "relatedLessonIds": [
+    "001",
+    "003",
+    "006",
+    "007"
+  ],
+  "summary": "## From knowing an IP to delivering a packet\n\nThe eighth lesson investigates how a computer uses DHCP-provided network configuration, distinguishes local destinations from external ones and delivers frames across successive links. The student's initial answer, five adaptive probes, post-lesson clarifications, self-requested 18-question retrieval quiz and extended ISP/router discussion form one completed learning session.\n\n**Key transition:** from assuming the network somehow knows where to send data to understanding route lookup, immediate next-hop delivery and the separation of control and data planes. The student derived the prefix-mask intuition with guidance, recovered several concepts during the quiz, and transferred earlier DHCP learning to WAN provisioning. Link-layer mechanics remain a priority.",
+  "transcriptCompleteness": "partial",
+  "transcriptNotes": "Opening question text recovered from the recorded scheduled run (visual converted to reconstructed Mermaid; automation footer omitted). Student learning messages are reproduced verbatim from the available conversation, including the quiz and supplementary probes; non-learning publication logistics excluded. Original tutor turns after the opening are not available word-for-word in the supplied history. Tutor probes are marked historical summaries, and explanations/diagrams are reconstructed from the recorded lesson content rather than falsely represented as original transcripts. Date follows the recorded Dec 17 session in Singapore.",
+  "messages": [
+    {
+      "id": "008-01",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "opening_question",
+      "format": "markdown",
+      "content": "## Day 008 — How does your computer know where to send a packet?\n\nIn our previous lesson, we explored how a new laptop obtains its network configuration through DHCP. Today, we'll investigate how the laptop actually uses that information.\n\nImagine your laptop has successfully connected to your home Wi-Fi and received the following configuration:\n\n| Configuration | Value |\n|---|---|\n| IP address | `192.168.1.10` |\n| Subnet mask | `255.255.255.0` |\n| Default gateway | `192.168.1.1` |\n\nThere are two destinations that your laptop wants to communicate with.\n\n[[diagram:home-network]]\n\nYour laptop wants to send a packet to `192.168.1.20`, followed by another packet to `8.8.8.8`.\n\nIn both cases, your laptop already knows the destination IP address.\n\n### Today's question\n\n**If you were designing the networking functionality of your laptop's operating system, how would you make it determine whether a packet should be delivered directly to another device on the local network or handed over to the router for further delivery?**\n\nConsider what information the operating system already possesses and how it could use that information to make the decision.\n\nYou don't need to know what a subnet mask does yet. Try deriving the mechanism yourself.",
+      "provenance": "historical_summary",
+      "diagrams": [
+        {
+          "id": "home-network",
+          "title": "Two destinations, one network boundary",
+          "description": "Reconstructed from the original opening-question illustration; .20 is local, while 8.8.8.8 is outside the home network.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\nsubgraph LAN[\"Home network 192.168.1.0/24\"]\n A[\"Your laptop<br/>192.168.1.10\"]\n B[\"Another laptop<br/>192.168.1.20\"]\n G[\"Home router<br/>192.168.1.1\"]\n A --- B\n A --- G\nend\n G --- I[\"External destination<br/>8.8.8.8\"]"
+        }
+      ]
+    },
+    {
+      "id": "008-02",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "I learnt from yesterday lesson that the subnet mask was a config that allows devices to see other fellow devices on the same network. Now goes does it work? Do all devices on the same network share the subnet mask value, hence there’s that direct link? Or does it work like a “mask”, where we layer that mask over the devices in the local network, it would reveal similarity? I think since the subnet mask is given by the DHCP, through the same service form the same router, it would make sense to assign the same subnet mask to all the devices. \n\nI’d simply make every message try to attempt locally first, and when that fails, go to external server",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-03",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Suppose another device on your own network is switched off, while an external address also fails to answer a local attempt. How would your computer distinguish those situations without treating silence as proof that a destination is elsewhere?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-04",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "No there’s no guess work, we have the destination IP address anyways, if the destination ip address matched something that’s present on local on the same subnet mask, it would reach",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-05",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Imagine a function `isLocal(myIP, subnetMask, destinationIP)`. What operation could use these three inputs to produce a definite answer? Look at `192.168.1.10`, `192.168.1.20`, `8.8.8.8`, and the mask `255.255.255.0`. Why do you think those 255s and that zero matter?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-06",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Thanks for breaking that down \n\nIndeed, whether something is local is a function of those 3 parameters\n\nAnd from your listed values, I notice a pattern, the 192.168.1 has to match. The last digit is a rolling number of the specific devices.\n\nBut it has to be more than simply, first 3 set of numbers delimited by “.” \n\nI suppose that’s where the mask comes in. “255” is supposed to represent a multiplier of 1.\n\nSo the subnet mask applied on my device ip address would give \n\n192.168.1.0\n\n0 would mean “variable”\nAnd any other ip address that fits this would be considered local\n\n\nAlthough what I’m confused by is, if we are going to run an operation to check local anyways, why not just send it to local to try? Whatever that’s within, and if it fails, it fails. What are we protecting against",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-07",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Picture a local network with 1,000 devices. If your laptop broadcasts 'who owns 8.8.8.8?' to them before sending an external request, what extra work would every device and your laptop have to do? Contrast that with a calculation performed privately on your laptop.",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-08",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Right.\n\nSo we have to do that trial and error anyways, which can be expensive, but with this function, anybody that receives this “who owns 8.8.8.8” as a broadcast can know that it’s by a local device, and any other outbound connection outside of the local server will skip this step?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-09",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "The ultimate destination is 8.8.8.8, but the device your laptop needs to hand the packet to first is 192.168.1.1. How could it retain both the ultimate destination and the immediate delivery information?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-10",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "I think we covered these in the earlier lesson too but let me try to reach that conclusion again\n\nWe have the ip address and the immediate address on the Internet packet \n\nHm what could the MAC addresses do here?\n\nIt can put the source device MAC address, for the guarantee on the source device\n\nBut what more can be done?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-11",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "When the packet moves from your home router to another router and onward, predict which addresses should be retained and which should change. Would the original laptop's MAC address need to remain in each link-layer frame?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-12",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Unchanged the entire journey of course\n\nThe device that receives are the fellow routers within connection, yes?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-13",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "## 1. A subnet mask is an operation, not a group membership label\n\nYou were right to infer that the important part of `192.168.1.10` under this mask is `192.168.1`. The exact mechanism is a **bitwise AND**. IPv4 addresses contain 32 bits. A contiguous mask keeps network-prefix bits (ones) and zeroes the remaining host bits.\n\n```text\nLaptop:     11000000.10101000.00000001.00001010\nMask:       11111111.11111111.11111111.00000000\nAND result: 11000000.10101000.00000001.00000000\n            192      168      1        0\n```\n\nIn a simple subnet with a directly connected route, the test looks like:\n\n```javascript\nfunction isLocal(myIP, mask, destinationIP) {\n  // Inputs are IPv4 addresses converted to 32-bit integers.\n  return (myIP & mask) === (destinationIP & mask);\n}\n```\n\n| Destination | AND with 255.255.255.0 | Decision |\n|---|---|---|\n| 192.168.1.20 | 192.168.1.0 | Directly connected subnet |\n| 8.8.8.8 | 8.8.8.0 | Outside the subnet; use a matching route |\n\nThe mask is sometimes written as `/24`: the first 24 bits represent the prefix. It need not stop at an octet boundary. A `/26` mask is `255.255.255.192`; its last octet is binary `11000000`. This divides a /24 into four blocks of 64 addresses.\n\n[[diagram:subnet-blocks]]\n\nThe subnet calculation is an inexpensive local operation. Broadcasting to hundreds of devices is a network operation: it consumes shared medium capacity and receiving devices must process it. Worse, silence has multiple explanations: the device may be asleep, disconnected or nonexistent. Don't use silence to decide whether an IP is local.\n\n## 2. Route first; then resolve the next hop\n\nYour OS maintains routes. A connected subnet is one route; a default gateway is a fallback. In this simplified example:\n\n[[diagram:route-decision]]\n\n**ARP (Address Resolution Protocol)** answers a different question: what MAC address corresponds to an IPv4 next-hop address on this local link? If the answer is not cached, an Ethernet/Wi-Fi network can use a broadcast ARP request. The owner replies, and the OS can cache the mapping.\n\nFor an external destination you do not broadcast asking for Google's MAC. You resolve your *local gateway's* MAC instead. ARP can still be needed for the gateway; it just resolves a different IP.\n\n| Service | Question answered |\n|---|---|\n| DHCP | What IP configuration should this device use? |\n| DNS | What address (or other record) corresponds to this name? |\n| Routing table | Which next hop/interface should carry this IP packet? |\n| ARP | Which local-link hardware address owns this IPv4 next hop? |\n\n## 3. The immediate recipient and the ultimate recipient are separate\n\nThe Ethernet frame wraps an IP packet. On a routed journey each router removes the incoming link envelope and produces an outgoing one appropriate to its next link. The IP destination ordinarily remains the same; TTL changes on routing and NAT may rewrite addresses/ports. The source MAC does not cryptographically guarantee identity.\n\n[[diagram:hop-encapsulation]]\n\nNot every link uses Ethernet or MAC addresses. The separation lets IP operate across many link technologies.\n\n## 4. Explore it on your own computer\n\nOn Windows:\n\n```powershell\nipconfig /all\nroute print -4\narp -a\nping 192.168.1.1\narp -a\n```\n\nObserve the DHCP-provided configuration, the connected route and default route, then the local neighbor cache. Ping might fail if ICMP is blocked. You need not contact an external server to inspect your local routing state.\n\n**Assessment:** You inferred the masked prefix and began to separate local calculation from expensive network discovery. Your remaining gap was why two address layers coexist and how the immediate frame is replaced at each routing hop.",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "subnet-blocks",
+          "title": "A /26 divides the final octet",
+          "description": "Within 192.168.1.0/24, 26 prefix bits yield four distinct /26 networks.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\n A[\"192.168.1.0/24<br/>256 addresses\"] --> B[\"192.168.1.0/26<br/>0–63\"]\n A --> C[\"192.168.1.64/26<br/>64–127\"]\n A --> D[\"192.168.1.128/26<br/>128–191\"]\n A --> E[\"192.168.1.192/26<br/>192–255\"]"
+        },
+        {
+          "id": "route-decision",
+          "title": "Routing and next-hop resolution",
+          "description": "The OS looks up the destination IP before resolving the link-layer address of the chosen next hop.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\n A[\"Destination IP\"] --> B[\"Look up best matching route\"]\n B --> C{\"On-link destination?\"}\n C -->|Yes| D[\"Next-hop IP = destination\"]\n C -->|No| E[\"Next-hop IP = gateway\"]\n D --> F{\"Neighbor MAC cached?\"}\n E --> F\n F -->|No| H[\"ARP request and reply\"]\n F -->|Yes| I[\"Create frame to next-hop MAC\"]\n H --> I\n I --> J[\"Transmit on selected interface\"]"
+        },
+        {
+          "id": "hop-encapsulation",
+          "title": "A packet travels in successive link-layer envelopes",
+          "description": "The destination IP persists in this no-NAT example. Link addresses belong to each link and are replaced on routing.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart LR\n A[\"Laptop\"] -->|\"Frame: laptop MAC → R1 MAC<br/>IP dst: 8.8.8.8\"| B[\"Router 1\"]\n B -->|\"Frame: R1 MAC → R2 MAC<br/>IP dst: 8.8.8.8\"| C[\"Router 2\"]\n C -->|\"New local-link envelope<br/>IP dst: 8.8.8.8\"| D[\"Destination\"]"
+        }
+      ]
+    },
+    {
+      "id": "008-14",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "clarification",
+      "format": "markdown",
+      "content": "So MAC addresses change.",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-15",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "clarification",
+      "format": "markdown",
+      "content": "More precisely, **the MAC addresses written into the frame change** at routing boundaries. The devices' interface MAC addresses do not need to change. A router has distinct interfaces and creates a new outgoing frame.",
+      "provenance": "reconstructed_explanation"
+    },
+    {
+      "id": "008-16",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "Why the separate MAC address identifier for who’s next? And not simply, ip to ip addresses",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-17",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "## Why not use IP addresses for everything?\n\nEthernet is a local delivery technology that can operate independently of IP. IP describes logical networks and routing across them. Ethernet switches can learn which physical port a given source MAC lives behind, then deliver unicast frames without requiring IP routing knowledge.\n\nRecall our DHCP lesson: a laptop can transmit a link-layer broadcast before it receives a usable IPv4 address. That is another benefit of separating local delivery from IP configuration.\n\n| Layer | Responsibility |\n|---|---|\n| IP | Find a route across networks |\n| Ethernet/Wi-Fi | Deliver a frame on a local link |\n| Physical media | Represent bits as radio, electrical or optical signals |\n\nYou could design a system built differently; separation is a design choice, not a law of physics.\n\n[[diagram:link-v-network]]",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "link-v-network",
+          "title": "Two different scopes of delivery",
+          "description": "A switch can forward link-layer traffic locally; a router connects IP networks.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart LR\n A[\"Host A\"] --- S[\"Local switch<br/>MAC forwarding\"]\n B[\"Host B\"] --- S\n S --- R[\"IP router\"]\n R --- T[\"Another IP network\"]"
+        }
+      ]
+    },
+    {
+      "id": "008-18",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "So you’re saying in our attempt to send a message out to the external server,  we actually use both technologies? The very next hop, uses the MAC address, because it’s faster, straight up. Like having a bullet train instead of a bus",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-19",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "clarification",
+      "format": "markdown",
+      "content": "Both technologies are indeed used on common Ethernet/Wi-Fi links. The principal reason is not that MAC is inherently faster. Think of a parcel bearing its final destination, placed inside a local delivery container that identifies the next depot. IP chooses the route; the frame carries the packet across the selected local link. This separation makes the layers reusable.",
+      "provenance": "reconstructed_explanation"
+    },
+    {
+      "id": "008-20",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "It’s still a bit hazy to me, but okay",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-21",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "I want to just ask some more to get some learnings in\n\nIt is still a bit not intuitive to me how a computer would simply say “connect to 192.230.202.200, for example.\n\n\nAre we skipping steps here? Like for example, going to a specific website, and then the DNS resolves it to a ip address. That’s the ip address that the “destination ip” we’ve been referencing the whole time right?\n\nAnd on the example of “reaching our mobile phone ip on the same local network”. That’s like, literally sending 192.180.20.2 (.2 being the phone) while on the literally same local network?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-22",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "Yes. A hostname lookup can return an IP address; a browser then uses an address and port for its connection. The OS selects the route and transmits through the appropriate interface. If the phone is on your local subnet, you can address it by its local IP directly, without DNS. For private home networking, an example would be `192.168.20.2`, not an arbitrary public range.\n\n[[diagram:browser-path]]\n\nA phone serving HTTP on port 8080 could be reached at `http://192.168.20.2:8080` **if** it has a listening application, the route exists and firewall or Wi-Fi client isolation does not block access. Wi-Fi access points may relay local frames without IP routing.\n\nThis connects back to lesson 001: a connection to a port is ultimately a connection to a socket owned by a process, but networking must deliver the traffic to the correct host first.",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "browser-path",
+          "title": "From a hostname to a physical transmission",
+          "description": "DNS provides a destination; the OS chooses routing and link delivery before the network interface transmits.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\n A[\"Browser: https://example.com\"] --> B[\"DNS resolution\"]\n B --> C[\"Connect to resolved IP + port\"]\n C --> D[\"OS route lookup\"]\n D --> E[\"Resolve next-hop MAC if needed\"]\n E --> F[\"NIC / Wi-Fi interface sends frame\"]\n F --> G[\"Local link and routers\"]\n G --> H[\"Remote listening service\"]"
+        }
+      ]
+    },
+    {
+      "id": "008-23",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "Can I have a visual of all these diffeeent layers of abstraction, and where I’m at?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-24",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "## The networking stack: where you are in your learning\n\nThis is a practical mental model rather than a claim that every protocol fits perfectly into one OSI layer. DNS and DHCP are application protocols; both depend on transport and lower layers. ARP operates at the link/network boundary.\n\n[[diagram:stack]]\n\n| Area | Evidence at this point |\n|---|---|\n| Application / HTTP / DNS | Familiar with request-response; DNS delegation and TTL studied |\n| Transport / TCP, UDP, QUIC | Introduced; not yet investigated in depth |\n| Security / TLS | Not yet investigated |\n| Network / IP, NAT, routing | Developing models of mapping, subnet decisions and gateways |\n| Link / MAC, Ethernet, ARP | Current learning frontier; frame versus packet needs reinforcement |\n| Driver, NIC, physical medium | Underexplored |\n\n[[diagram:encapsulation]]\n\nThe larger engineering journey extends from application code and runtime, through OS and networking, to database storage, containers, deployment and security. Learning the boundary responsibilities is more important than memorising every acronym today.",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "stack",
+          "title": "Layer map and current learning frontier",
+          "description": "Each upper layer relies on the layer below; routing and link delivery are the current frontier.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\n A[\"Application<br/>HTTP, DNS, DHCP\"] --> B[\"Security / session protection<br/>TLS (not yet explored)\"]\n B --> C[\"Transport<br/>TCP, UDP, QUIC (not verified)\"]\n C --> D[\"Network<br/>IP, routes, NAT, subnet masks\"]\n D --> E[\"Local link<br/>Ethernet, Wi-Fi, MAC, ARP\"]\n E --> F[\"OS driver and NIC<br/>not yet explored\"]\n F --> G[\"Physical<br/>radio, wire, fibre\"]\n classDef current fill:#dbeafe,stroke:#2563eb,color:#1e3a8a\n class D,E current"
+        },
+        {
+          "id": "encapsulation",
+          "title": "Nested envelopes",
+          "description": "One illustrative HTTP-over-TLS-over-TCP/IP/Ethernet stack. The exact packets and segmentation depend on protocol implementation.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\n A[\"HTTP request bytes\"] --> B[\"TLS record carrying protected bytes\"]\n B --> C[\"TCP segment carrying stream bytes\"]\n C --> D[\"IP packet carrying TCP segment\"]\n D --> E[\"Ethernet frame carrying IP packet\"]\n E --> F[\"Physical signal carrying bits\"]"
+        }
+      ]
+    },
+    {
+      "id": "008-25",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "discussion",
+      "format": "markdown",
+      "content": "That sounds like an exciting goal!\n\nOkay, now the issue is, every technical term you’ve told me, I saw them for the first time, for most of them\n\nCan you pop quiz my understanding with brief bullet quiz questions?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-26",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "## Retrieval quiz (student requested)\n\n1. What does DNS do?\n2. What does DHCP do, and what does it provide?\n3. What is a subnet mask for?\n4. When do you use the default gateway?\n5. Explain the difference between MAC and IP addresses.\n6. What does ARP do?\n7. What is Ethernet for?\n8. What is the difference between a frame and a packet?\n9. How can NAT let many devices share a public IP?\n10. Why do ports exist?\n11. What does TCP do?\n12. What does UDP do?\n13. What does TLS do?\n14. What is a NIC?\n15. What does a driver do?\n16. Can a device communicate before having an IP address?\n17. Why don't you need Google's MAC address to reach Google?\n18. Can your phone reach a server on your local network without Internet access?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-27",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Domain name system, many different dns, it ask the .com dns where’s google then it returns the ip address\n\nDynamic host connection protocol, the laptop sends a broadcast to all at the special MAC address and the router with the dhcp attached recognises that special thing, and returns the ip config. Ip address, public address, default gateway, subnet mask, MAC address\n3. Helps identify devices on the same local network. Solves the problem of inefficiently reaching devices hosted on the same local network\n4. Anytime the destination isn’t on local, their first hop to external servers\n5. They facilitate different networking processes(?) l. MAC is for ethernet. For hopping between devices. Ip addresses are the source and destination\n6. Forget\n7. Hopping between MAC address\n8. Frame is the layer atop ip address. Helps for the next hop, passing from one to another, with changing frames, but the same packet (the message that’s meant for the 1 destination)\n9. I forget what NAT stands for but it’s because of different ports on that public ip address \n10. It is not just the ip address, it’s a specific port serving or listening. A ip address can have multiple such things because of ports. That’s how multiple routes are possible",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-28",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "## Quiz feedback: questions 1–10\n\n| Concept | Evidence and refinement |\n|---|---|\n| DNS | Recalled the hierarchy and address resolution. A .com server usually refers a resolver to authoritative servers rather than returning the final host address itself. |\n| DHCP | Correctly recalled broadcast discovery and configuration; full name is Dynamic Host Configuration Protocol. DHCP generally assigns an IP lease, subnet mask, router and DNS options; it does not ordinarily assign the interface MAC or a public IP to a LAN client. |\n| Subnet mask | Remembered local-network determination; precisely, it selects prefix bits. |\n| Gateway | Correct fallback idea; a more-specific route may override the default. |\n| MAC/IP | Good next-link versus ultimate IP distinction, though the implementation is still hazy. |\n| ARP | Not recalled; revisit local IPv4 next-hop-to-MAC resolution. |\n| Ethernet | Partial purpose; frames, local link delivery and switching still need depth. |\n| Frame/packet | Strong recall of re-encapsulation. IP packet headers may change (TTL/NAT), so not literally unchanged. |\n| NAT | Recalled port mapping on a shared public address; Network Address Translation, with port translation often called NAPT/PAT. |\n| Ports | Recognised multiple endpoints per IP. Ports distinguish transport endpoints, not paths such as /api/users (which can share a port). |\n\nThe important point is that you recalled meaningful causal relationships without needing all the terminology.",
+      "provenance": "reconstructed_explanation"
+    },
+    {
+      "id": "008-29",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "I am not done, let me answer 11 onwards\n\n\nTCP is… I don’t know, transport context protocol? It’s the one that defines what a packet looks like right\n\nUDP is unified domain protocol. Forgot tho\n\nTLS is idk…\n\nNIC IDK…\n\nDriver: it needs to know how to communicate with the device connected. But that’s all I know\n\n16. Yes, that’s the DHCP example\n\n17. Just the IP address is enough, everything else is handled just by passing on to the default gateway \n\n18. Wow hmm, yes? But I dk what this “internet connection” really means",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-30",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "## Quiz feedback: questions 11–18\n\n| Term | Brief definition | Evidence |\n|---|---|---|\n| TCP | Transmission Control Protocol: reliable ordered byte stream between endpoints, with mechanisms such as acknowledgements and retransmission | Not yet demonstrated |\n| UDP | User Datagram Protocol: transports discrete datagrams without TCP-style reliability or ordering guarantees | Not yet demonstrated |\n| TLS | Transport Layer Security: authenticates peers as configured and protects application data in transit | Not yet demonstrated |\n| NIC | Network interface controller: hardware/interface that handles link transmission and reception | Not yet demonstrated |\n| Driver | OS software that controls and communicates with a particular device | Recalled broad role |\n| Before IP | Link-layer broadcast can enable DHCP | Recalled |\n| Remote MAC | Routers resolve immediate hops, not the ultimate remote MAC | Recalled, still needs concrete transfer practice |\n| Local without Internet | Local Wi-Fi/LAN connectivity can exist without working external routes | Initial tentative prediction |\n\nYou have not yet studied TCP, UDP, TLS or NIC internals in depth. I will not treat these as failed mastery. They are upcoming lessons.\n\n[[diagram:lan-internet]]",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "lan-internet",
+          "title": "Local connectivity is independent of upstream connectivity",
+          "description": "The local network can work even when the WAN link is disconnected.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart LR\n subgraph LAN[\"Home LAN / Wi-Fi\"]\n L[\"Laptop\"] --- R[\"Router / access point\"]\n P[\"Phone\"] --- R\n S[\"Local web server\"] --- R\n end\n R -. \"WAN link disconnected\" .-> I[\"ISP / Internet\"]"
+        }
+      ]
+    },
+    {
+      "id": "008-31",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Imagine your home router is powered on and your devices join its Wi-Fi, but the ISP/WAN connection is disconnected. What networking functionality would still work, and what would stop working? Why?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-32",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Okay to your question\n\nThis networking functionality can provide local connectivity, to devices connected to the router. Wi-Fi simply means, the cable becomes wireless. It’s as if the multiple devices connected to it were connected via cable. But, not to the wider internet because there’s no isp. The router itself has no other destinations that are external, aside from the locally connected devices.\n\nIt can’t reach the DNS in the first place. It doesn’t know where ",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-33",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Assume you already know an external IP, so DNS is unnecessary. The packet still reaches your home router. What does that router do next, and why might it fail?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-34",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "That router will try to find a next destination to pass the packet on to, but fail. I’d like to think, this is because, the router itself doesn’t have a “default gateway “ to pass a connection on to since it was not connected to the isp\n\nBut you’re catching me here I don’t fully understand",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-35",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Your home router has a LAN-facing side and a WAN-facing side. How might it learn its WAN address, upstream router and other configuration, analogous to what your laptop learned when it joined Wi-Fi?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-36",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "DHCP again!",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-37",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "clarification",
+      "format": "markdown",
+      "content": "Exactly: a home router can be a DHCP **server** on its LAN and a DHCP **client** on its WAN. Some ISP connections instead use static configuration or PPPoE. An upstream route learned/configured on the WAN side allows the router to forward external traffic. The OS routing concept generalises to routers.\n\n[[diagram:wan-dhcp]]",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "wan-dhcp",
+          "title": "One router, two roles",
+          "description": "A typical home router allocates LAN configuration while obtaining upstream information from its ISP; other WAN provisioning methods exist.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart LR\n L[\"Laptop<br/>DHCP client\"] <-->|\"LAN DHCP\"| R[\"Home router<br/>LAN server / WAN client\"]\n R <-->|\"WAN configuration\"| I[\"ISP upstream<br/>e.g. DHCP server\"]"
+        }
+      ]
+    },
+    {
+      "id": "008-38",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "At Internet scale, how can an intermediate router decide which neighbor to hand a packet to if the destination is not directly connected?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-39",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Because we keep checking isLocal()!",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-40",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Suppose a router has three possible neighbors B, C and D, and the final destination is not on any directly attached subnet. Your local-subnet test returns false. How could it intelligently choose one neighbor without storing a record for every possible address?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-41",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Wow this is jogging something but it’s unclear\n\nSomething about the destination IP has to be related to how it could correctly choose router b c or d\n\nI can only imagine, each router actually logically slices the search space to be closer to what the answer is",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-42",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Consider overlapping routes: B handles a broad range beginning 142, C a narrower range beginning 142.250, D an even narrower range beginning 142.250.190. A destination matches all three. Which would you choose, and how would you implement the comparison?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-43",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Oh my. Has to be router D of course due to it being more specific. We know the destination IP, so we could just apply the subnet mask (but whose) on it, and the subnet mask on the router. And see similarities?",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-44",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "clarification",
+      "format": "markdown",
+      "content": "You have reasoned towards **longest prefix match**. The prefix and mask belong to each routing-table entry, not to the next router as a device.\n\n| Destination prefix | Next hop | Matches 142.250.190.46? |\n|---|---|---|\n| 0.0.0.0/0 | Default | Yes |\n| 142.0.0.0/8 | B | Yes |\n| 142.250.0.0/16 | C | Yes |\n| 142.250.190.0/24 | D | Yes — longest prefix |\n\nFor each candidate route, compare the destination masked by that route's prefix length to the stored network prefix. The /24 route wins here. Route selection uses routing policies/metrics to resolve alternatives for a prefix, then forwarding uses the selected routes. Actual routing lookups use efficient structures rather than naive scanning by necessity at scale.\n\n[[diagram:lpm]]",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "lpm",
+          "title": "Overlapping address prefixes",
+          "description": "A nested range contains the destination; the most specific applicable installed route wins.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\n Z[\"0.0.0.0/0<br/>Default\"]\n Z --> A[\"142.0.0.0/8<br/>Next hop B\"]\n A --> B[\"142.250.0.0/16<br/>Next hop C\"]\n B --> C[\"142.250.190.0/24<br/>Next hop D\"]\n C --> D[\"142.250.190.46<br/>Destination\"]\n classDef chosen fill:#dbeafe,stroke:#2563eb,color:#1e3a8a\n class C chosen"
+        }
+      ]
+    },
+    {
+      "id": "008-45",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "follow_up",
+      "format": "markdown",
+      "content": "Where would a router obtain this information about which neighboring router can reach each group of IP addresses? How does the routing table get populated or updated when networks change?",
+      "provenance": "historical_summary"
+    },
+    {
+      "id": "008-46",
+      "date": "2026-12-17",
+      "role": "student",
+      "kind": "answer",
+      "format": "markdown",
+      "content": "Routers should communication information among themselves of course.\n\nBut ahhh it’s too much for now I’d want to pick this up another time after an explanation from you",
+      "provenance": "verbatim"
+    },
+    {
+      "id": "008-47",
+      "date": "2026-12-17",
+      "role": "tutor",
+      "kind": "explanation",
+      "format": "markdown",
+      "content": "## How the Internet finds a path without a central router\n\nStop here for today. Your prediction that routers must exchange reachability information is the important conceptual step.\n\nThe Internet is interconnected networks, not a single tree with a root router. Large networks are organised into **autonomous systems (ASes)**, operated by organisations such as ISPs, cloud providers and other network operators. The Border Gateway Protocol (BGP) allows ASes to advertise the IP prefixes they can reach and exchange path information subject to their routing policies. Within an AS, other routing mechanisms can distribute internal reachability.\n\n[[diagram:as-graph]]\n\nA route advertisement is control information. It does not carry your actual webpage request. Routers use such information to establish usable routing state before ordinary data packets arrive.\n\n| Plane | Purpose | Example |\n|---|---|---|\n| Control plane | Decide and learn reachability | Routing protocols, route selection |\n| Data plane | Forward individual packets using installed forwarding state | Longest prefix match, next-hop transmission |\n\n[[diagram:control-data]]\n\n### Connect this to what you already know\n\n- **Database indexes (003):** Preorganise information to make individual lookups efficient. Routing prefixes also compress the lookup space. The algorithms and semantics differ, but both move work ahead of query/packet arrival.\n- **DNS (006):** DNS resolution can be hierarchical and cached. Packet forwarding is a separate, distributed operation after the destination IP is known.\n- **DHCP (007):** A laptop gets configuration from the home LAN; a router may itself obtain upstream configuration on the WAN side.\n- **Local server (001):** The destination IP identifies a host or network endpoint, and a transport port identifies the intended socket; neither alone tells an Ethernet switch the next local frame destination.\n\nYou have now linked local subnet decisions to route tables and route specificity. BGP, autonomous systems and the control/data plane distinction have been explained but are **not yet verified knowledge**. We'll revisit them after consolidating the local-link layer, rather than adding more terminology tonight.",
+      "provenance": "reconstructed_explanation",
+      "diagrams": [
+        {
+          "id": "as-graph",
+          "title": "A network of networks, not a single hierarchy",
+          "description": "Illustrative AS connectivity. Inter-AS paths are shaped by reachability advertisements and policy, not just geography.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart LR\n A[\"Home ISP AS\"] --- B[\"Transit AS\"]\n A --- C[\"Peer network AS\"]\n B --- D[\"Content provider AS\"]\n C --- D\n B --- E[\"Another ISP AS\"]\n E --- C"
+        },
+        {
+          "id": "control-data",
+          "title": "Control plane prepares forwarding state",
+          "description": "Routing announcements and policies build a forwarding table; individual packets use it.",
+          "provenance": "reconstructed",
+          "type": "mermaid",
+          "source": "flowchart TD\n A[\"Neighbor route advertisements\"] --> B[\"Control plane<br/>Select routes using policy\"]\n B --> C[\"Installed forwarding table\"]\n P[\"Incoming IP packet\"] --> D[\"Data plane<br/>Destination lookup\"]\n C --> D\n D --> E[\"Next-hop interface\"]\n E --> F[\"Transmit link frame\"]"
+        }
+      ]
+    }
+  ],
+  "learningOutcomes": {
+    "independentlyRecalled": [
+      "DHCP broadcast bootstrapping and local configuration; recalled in the later quiz.",
+      "Default gateway as the first hop for nonlocal traffic in a simple home network.",
+      "DNS hierarchy and name-to-address mapping, with referral details incomplete.",
+      "Frame versus packet: changing link envelopes around the same ultimate message; qualified for TTL/NAT.",
+      "NAT port mappings and transport ports; HTTP route distinction required correction.",
+      "Driver mediates device communication at a broad level."
+    ],
+    "independentlyDerived": [
+      "Suggested applying the mask over addresses to reveal shared information before being taught bitwise AND.",
+      "Recognised that 255 preserves part of an address and zero leaves a variable portion, after the concrete three-input prompt.",
+      "Inferred an ISP-disconnected router could lack an upstream/default route, following the local-versus-Internet scenario.",
+      "Proposed that routers communicate reachability information among themselves before BGP was explained."
+    ],
+    "promptAssisted": [
+      "Moved from attempt-local-first to deterministic subnet decision after the offline-host counterexample.",
+      "Recognised the waste of broadcast discovery after a 1,000-device thought experiment.",
+      "Transferred DHCP to WAN configuration after prompting about how a router obtains its own configuration.",
+      "Selected the most specific of overlapping routing ranges and proposed applying a mask after the route comparison scenario."
+    ],
+    "explicitlyTaught": [
+      "32-bit masks, bitwise AND, CIDR and non-octet-aligned prefixes.",
+      "Connected and default routes, ARP request/reply and neighbor cache.",
+      "Link-layer encapsulation and re-encapsulation; distinct next-hop MAC addresses and IP destination.",
+      "Local network versus external internet connectivity; WAN/LAN router roles.",
+      "Longest prefix match on routing-table entries; introduction to ASes, BGP, control and data planes.",
+      "Brief TCP/UDP/TLS/NIC/driver definitions in quiz feedback."
+    ],
+    "misconceptionsAddressed": [
+      "Local response failure does not reliably identify a nonlocal destination.",
+      "Shared subnet mask alone is not proof of subnet membership; compare masked address prefixes.",
+      "MAC addresses in the frame are replaced at routing boundaries; the original host MAC is not a source-authentication guarantee.",
+      "Link/IP separation is not principally a speed distinction.",
+      "DHCP does not normally assign a LAN interface's MAC or public IP; DNS .com delegation is not the same as final answer resolution.",
+      "Transport ports are not HTTP URL paths."
+    ],
+    "unexaminedAbstractions": [
+      "How Ethernet switches learn where MAC addresses reside and what happens for unknown destinations.",
+      "How an OS chooses an interface and hands bytes to a driver/NIC.",
+      "What connection establishment entails at transport and physical layers.",
+      "How distributed routing information is actually exchanged and installed."
+    ],
+    "introducedNotVerified": [
+      "Binary AND implementation for arbitrary prefix lengths.",
+      "ARP was taught but explicitly forgotten in the self-requested quiz.",
+      "MAC/IP layer separation remains explicitly hazy.",
+      "Longest prefix match was guided; verify independently in a non-obvious scenario.",
+      "BGP, AS policy, control/data planes, TCP, UDP, TLS and NIC internals not yet verified."
+    ],
+    "outstandingQuestions": [
+      "How would the laptop deliver the first Ethernet frame to a local phone after clearing its ARP cache?",
+      "How does a switch discover the output port for a destination MAC?",
+      "Why can a frame cross a switch without the switch interpreting the IP destination?",
+      "Given several routes with differing masks, can the student predict the chosen next hop without hints?",
+      "How does an OS driver and NIC turn a packet into transmission on the medium?"
+    ]
+  },
+  "performanceReport": "**Teacher's report — Lesson 008**\n\nThe student entered with a newly encountered subnet-mask concept and independently proposed applying the mask to reveal similarity. He initially suggested local trial-and-error, but after a counterexample recognised that the decision can be made using the laptop's IP, destination and mask. His interpretation of 255 as preserving information and zero as variable was a meaningful precursor to bitwise AND. He challenged the efficiency argument rather than accepting an opaque answer.\n\nThe main unresolved abstraction is the separation between local link delivery and cross-network IP routing. He initially predicted that MAC addresses persisted throughout the journey, and later explicitly described the distinction as hazy. Nevertheless, his requested retrieval quiz correctly recalled that frames change around a packet across hops, a valuable indication of consolidation. ARP was not recalled, and Ethernet's role remains partial. Transport, TLS and interface terminology had not been studied sufficiently to judge mastery.\n\nThe strongest supplementary evidence was transfer: he connected a disconnected WAN to missing upstream routing and, with an analogy prompt, recognised DHCP could configure the router itself. With overlapping destination ranges he selected the more specific route and proposed masking; he then independently inferred that routers need to exchange information. The concept of routing table entries still required guidance.\n\nHe is increasingly willing to distinguish what he can reason about from what he cannot yet explain. Next, consolidate ARP, switch learning and interface boundaries through a concrete packet trace before expanding into transport or BGP internals.",
+  "sessions": [
+    {
+      "id": "008-main",
+      "date": "2026-12-17",
+      "label": "Subnet masks, next-hop delivery, retrieval quiz and Internet routing"
+    }
+  ],
+  "traitAssessments": {
+    "mentalModels": {
+      "level": "guided",
+      "evidence": "Masks as preservation of a prefix; still hazy about MAC versus IP implementation."
+    },
+    "systemsReasoning": {
+      "level": "guided",
+      "evidence": "Predicted need for upstream route and route advertisements; longer prefix selection with a concrete prompt."
+    },
+    "technicalCommunication": {
+      "level": "independent",
+      "evidence": "Explicitly identified gaps and questioned why both MAC and IP exist."
+    },
+    "tradeoffAnalysis": {
+      "level": "guided",
+      "evidence": "Reconsidered local trial and error after broadcast-cost and ambiguous-failure prompts."
+    },
+    "applyingConcepts": {
+      "level": "transfer",
+      "evidence": "Recalled DHCP in the WAN-router scenario after a configuration analogy; recalled changing frames in quiz."
+    }
+  },
+  "dailyAssessments": {
+    "2026-12-17": {
+      "learned": "Subnet masks, ARP and routing decisions; frame/packet boundary; local versus Internet connectivity; introduction to longest-prefix matching and distributed routes.",
+      "strengths": "Mask intuition, probing ambiguity, recalled DHCP/NAT/DNS and applied earlier configuration concepts to the router WAN role.",
+      "practice": "Reconstruct an ARP exchange and first-hop frame without hints; predict forwarding from multiple prefixes; do not equate familiar terminology with mastery.",
+      "teacherNote": "**Teacher's report — Lesson 008**\n\nThe student entered with a newly encountered subnet-mask concept and independently proposed applying the mask to reveal similarity. He initially suggested local trial-and-error, but after a counterexample recognised that the decision can be made using the laptop's IP, destination and mask. His interpretation of 255 as preserving information and zero as variable was a meaningful precursor to bitwise AND. He challenged the efficiency argument rather than accepting an opaque answer.\n\nThe main unresolved abstraction is the separation between local link delivery and cross-network IP routing. He initially predicted that MAC addresses persisted throughout the journey, and later explicitly described the distinction as hazy. Nevertheless, his requested retrieval quiz correctly recalled that frames change around a packet across hops, a valuable indication of consolidation. ARP was not recalled, and Ethernet's role remains partial. Transport, TLS and interface terminology had not been studied sufficiently to judge mastery.\n\nThe strongest supplementary evidence was transfer: he connected a disconnected WAN to missing upstream routing and, with an analogy prompt, recognised DHCP could configure the router itself. With overlapping destination ranges he selected the more specific route and proposed masking; he then independently inferred that routers need to exchange information. The concept of routing table entries still required guidance.\n\nHe is increasingly willing to distinguish what he can reason about from what he cannot yet explain. Next, consolidate ARP, switch learning and interface boundaries through a concrete packet trace before expanding into transport or BGP internals."
+    }
+  }
+}

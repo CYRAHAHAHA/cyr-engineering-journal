@@ -42,35 +42,90 @@
       "date": "2026-12-16",
       "title": "Identity precedes addressing",
       "description": "Recognised the need for device identity before IP allocation and conceptualised a discovery service."
+    },
+    {
+      "lessonId": "008",
+      "date": "2026-12-17",
+      "title": "From local addresses to next-hop routing",
+      "description": "Reasoned toward masked prefixes, retrieved changing link envelopes, transferred DHCP to WAN provisioning with guidance and anticipated distributed reachability exchange."
     }
   ],
   "latestAssessment": {
-    "revision": 1,
+    "revision": 2,
     "date": "2026-12-17",
-    "basedOn": "Seven completed lessons; historical learning ledger and available excerpts, not complete transcripts",
-    "title": "The learner so far",
-    "assessment": "The student demonstrates a consistent inclination towards first-principles reasoning. When presented with unfamiliar technical problems, he typically attempts to construct a logically coherent system rather than recall an existing implementation. This has led him to independently derive concepts resembling hierarchical database indexes, shared concurrency control, persistent network connections and dynamic address allocation.\n\nA particularly notable strength is his ability to identify relationships between system components. He frequently recognises the need for mappings, authoritative sources of information and coordination mechanisms. His reasoning about database locks and DNS delegation demonstrates an emerging understanding of distributed systems.\n\nHowever, a recurring limitation is the tendency to explain a system through an abstraction that itself requires further explanation. Statements suggesting that the operating system knows when a process has crashed, or that a network knows where to forward a request, reveal opportunities to investigate the mechanisms beneath these responsibilities.\n\nThe student appears more comfortable reasoning about logical system design than about the underlying physical and computational mechanisms. Hardware-level synchronisation, operating system resource management, durable storage and local network communication have required more substantial guidance.\n\nImportantly, he actively challenges explanations that do not satisfy his causal understanding. He is willing to acknowledge uncertainty and frequently attempts alternative solutions when an initial hypothesis is challenged.\n\nThe recommended direction is to strengthen his understanding of system boundaries, investigate how abstractions are implemented, and periodically revisit previously introduced concepts through unfamiliar scenarios. His ability to independently apply these concepts will provide stronger evidence of development than the number of topics completed.\n\nThese observations are initial, based on seven lessons, and are not definitive judgments. As more evidence accumulates, I will revisit these patterns, record improvements and preserve earlier revisions so changes in your reasoning remain visible. The aim is to document development, not simply the number of topics covered.",
+    "basedOn": "Eight completed lessons through Dec 17, verified available learner dialogue, the self-requested 18-question retrieval quiz and supplementary WAN/routing probes. Tutor text is partially reconstructed; historical report cards remain unchanged.",
+    "assessmentType": "contemporaneous",
+    "evaluatedThrough": "2026-12-17",
+    "coveredLessonIds": [
+      "001",
+      "002",
+      "003",
+      "004",
+      "005",
+      "006",
+      "007",
+      "008"
+    ],
+    "evidenceReferences": [
+      {
+        "lessonId": "003",
+        "description": "Proposed indexing an index when an index no longer fit into memory."
+      },
+      {
+        "lessonId": "004",
+        "description": "Placed exclusive coordination in the shared authoritative database."
+      },
+      {
+        "lessonId": "005",
+        "description": "Proposed recording transaction recovery information ahead of acknowledgement; persistence semantics still unverified."
+      },
+      {
+        "lessonId": "006",
+        "description": "Derived port mapping, connection persistence and DNS cache expiry."
+      },
+      {
+        "lessonId": "007",
+        "description": "Derived a discovery service before knowing DHCP's implementation."
+      },
+      {
+        "lessonId": "008",
+        "description": "Reasoned toward the masked prefix, recalled changing frames in the quiz but forgot ARP; transferred DHCP to WAN and selected the most specific route with guidance."
+      }
+    ],
+    "changesSincePrevious": [
+      "Direct retrieval evidence now distinguishes remembered networking mechanisms from terms that only appeared in explanations.",
+      "Recognised independent local connectivity without ISP service and applied prior DHCP concepts to upstream configuration with prompting.",
+      "Identified the need for distributed routing reachability exchange; longest-prefix selection is guided, not yet independent."
+    ],
+    "remainingUncertainties": [
+      "ARP and the implementation of MAC/IP layer separation remain unresolved.",
+      "No evidence yet of TCP, UDP, TLS or NIC internals mastery.",
+      "Transaction session identity, pooling, durable writes and process lifecycle need spaced transfer checks."
+    ],
+    "title": "From logical models to layered mechanisms",
+    "assessment": "## Current impression\n\nAcross eight completed lessons, the student consistently attempts to derive systems from constraints rather than recite terminology. His strongest pattern is recognising the information a system would need before knowing the actual implementation: hierarchical indexes (003), database-side exclusivity (004), a recovery record (005), reversible network mappings and cache expiry (006), and discovery before addressing (007). These are promising causal intuitions, not evidence that the corresponding production mechanisms are mastered.\n\n## What has changed\n\nLesson 008 provided a more discriminating view because the student requested a retrieval quiz and continued into a fresh routing scenario. He independently suggested that a subnet mask reveals commonality, then worked toward preserving prefix bits after seeing concrete addresses. He recognised that trying local communication first creates ambiguous failures and additional network work after counterexamples. His questions about why MAC and IP coexist show a willingness to challenge a working abstraction rather than accept terminology alone.\n\nThe quiz exposed meaningful retention: he recalled DNS hierarchy, DHCP broadcast discovery, gateway fallback, NAT port mappings and the changing frame around an IP packet. He did not recall ARP. His initial belief that MAC addresses persist across routers, and later description of the distinction as hazy, demonstrate that recognition of words and recall of a diagram are not yet a complete mental model. TCP, UDP, TLS and NIC internals are not sufficiently studied to evaluate.\n\n## Transfer and development priorities\n\nHis strongest new evidence was transferring DHCP to the WAN-side router after the provisioning analogy, and recognising that local Wi-Fi can operate without an ISP. When given overlapping destination ranges, he selected the most specific route and proposed masking; he independently anticipated that routers exchange reachability information. BGP, autonomous systems and the control/data distinction were explained afterwards and remain unverified.\n\nI recommend consolidating link-level delivery before accelerating into more networking terminology. A first-frame scenario with an empty ARP cache and a switch learning MAC-to-port mappings would test the exact boundary that remains unclear. Then trace a packet through the OS driver and NIC, followed by TCP and TLS. The database curriculum remains important: revisit transaction identity and connection pooling, WAL, concurrency and query plans through concrete failure scenarios. The objective is increasingly independent transfer, not a bigger vocabulary or a numerical grade.",
     "strengths": [
-      "First-principles reasoning",
-      "Recognising shared authority",
-      "Hierarchical thinking"
+      "Constructs causal designs from constraints, particularly mappings and hierarchical lookup.",
+      "Challenges ambiguous abstractions and acknowledges uncertainty explicitly.",
+      "Transfers previously encountered mechanisms when a new scenario reveals a familiar constraint."
     ],
     "developmentAreas": [
-      "Hardware and OS boundaries",
-      "Physical communication mechanisms",
-      "Verifying causal assumptions"
+      "Explain who owns each decision at a layer boundary, especially routing versus link delivery.",
+      "Retrieve ARP and distinguish directly connected routes from actual neighbor reachability.",
+      "Build transport, hardware/OS and durable-storage models; verify independently over time."
     ],
-    "focus": "Transitioning from reasoning about what systems must accomplish to understanding how they actually accomplish it."
+    "focus": "Consolidate local link-layer delivery and routing before adding transport mechanisms; alternate with spaced database transfer exercises."
   },
   "reasoningPatterns": [
     {
       "id": "hierarchical-thinking",
       "title": "Hierarchical thinking",
       "description": "You naturally break large problems into smaller layers of organisation.",
-      "evidence": "Database indexing and DNS hierarchy",
+      "evidence": "Database indexing and DNS hierarchy; proposed slicing the address search space and selected the most specific routing range after a concrete prompt.",
       "lessonIds": [
         "003",
-        "006"
+        "006",
+        "008"
       ]
     },
     {
@@ -98,20 +153,33 @@
       "id": "abstraction-boundaries",
       "title": "Stopping at an abstraction boundary",
       "description": "You can identify what a component must accomplish before establishing how it accomplishes it.",
-      "evidence": "Process crash detection, durable writes and network discovery",
+      "evidence": "Process crash detection, durable writes and network discovery; distinguishes next-hop and ultimate address but explicitly reports MAC/IP separation as hazy.",
       "lessonIds": [
         "002",
         "005",
-        "007"
+        "007",
+        "008"
       ]
     },
     {
       "id": "causal-challenge",
       "title": "Challenging incomplete explanations",
       "description": "You question explanations that describe behaviour without establishing its underlying cause.",
-      "evidence": "Operating system crash detection",
+      "evidence": "Operating system crash detection; asked why not try local delivery first and why IP alone is insufficient.",
       "lessonIds": [
-        "002"
+        "002",
+        "008"
+      ]
+    },
+    {
+      "id": "retrieval-and-transfer",
+      "title": "Retrieving mechanisms through new contexts",
+      "description": "You use analogies to previously learned systems when a new scenario exposes a similar constraint. Retrieval also shows which concepts still need strengthening.",
+      "evidence": "Recalled DHCP on the WAN after a provisioning analogy, frame/packet distinction in the quiz, and DNS/NAT foundations. ARP was explicitly forgotten; transport terminology is not yet well studied.",
+      "lessonIds": [
+        "006",
+        "007",
+        "008"
       ]
     }
   ],
@@ -164,6 +232,35 @@
       "lessonIds": [
         "007"
       ]
+    },
+    {
+      "id": "subnets",
+      "label": "Subnet masks & ARP",
+      "lessonIds": [
+        "008"
+      ]
+    },
+    {
+      "id": "routing",
+      "label": "Next-hop routing",
+      "lessonIds": [
+        "008"
+      ]
+    },
+    {
+      "id": "link",
+      "label": "Local link & frames",
+      "lessonIds": [
+        "007",
+        "008"
+      ]
+    },
+    {
+      "id": "route-control",
+      "label": "Routing control plane (introduced)",
+      "lessonIds": [
+        "008"
+      ]
     }
   ],
   "knowledgeEdges": [
@@ -196,6 +293,36 @@
       "from": "processes",
       "to": "networking",
       "label": "services"
+    },
+    {
+      "from": "dhcp",
+      "to": "subnets",
+      "label": "IP configuration"
+    },
+    {
+      "from": "subnets",
+      "to": "routing",
+      "label": "prefix lookup"
+    },
+    {
+      "from": "routing",
+      "to": "link",
+      "label": "next-hop delivery"
+    },
+    {
+      "from": "networking",
+      "to": "routing",
+      "label": "DNS result → IP route"
+    },
+    {
+      "from": "route-control",
+      "to": "routing",
+      "label": "reachability state"
+    },
+    {
+      "from": "indexes",
+      "to": "routing",
+      "label": "organised lookups"
     }
   ],
   "derivedDiscoveries": [
@@ -247,6 +374,20 @@
       "lessonIds": [
         "007"
       ]
+    },
+    {
+      "discovery": "Apply a mask to reveal similarities in IP addresses",
+      "concept": "Subnet prefix comparison (guided refinement)",
+      "lessonIds": [
+        "008"
+      ]
+    },
+    {
+      "discovery": "A router needs an upstream destination, and routers must exchange information",
+      "concept": "Routing reachability; BGP introduced afterwards",
+      "lessonIds": [
+        "008"
+      ]
     }
   ],
   "outstandingQuestions": [
@@ -261,16 +402,34 @@
       "lessonId": "005"
     },
     {
-      "title": "Local packet delivery",
-      "question": "How does a machine determine whether to send a packet directly or through its gateway?",
-      "lessonId": "007"
+      "title": "ARP and the first frame",
+      "question": "With an empty neighbor cache, how does a host reach a local peer or its gateway? What does the frame carry?",
+      "lessonId": "008"
+    },
+    {
+      "title": "Why MAC and IP coexist",
+      "question": "How would the switch forward a frame if it knows nothing about remote IP networks? Why separate the identifiers?",
+      "lessonId": "008"
+    },
+    {
+      "title": "Routing transfer",
+      "question": "Given overlapping prefixes and no hint, can you select the correct route and explain which mask belongs to which entry?",
+      "lessonId": "008"
+    },
+    {
+      "title": "From software to physical link",
+      "question": "How do OS drivers and a NIC move packet bytes onto the physical medium?",
+      "lessonId": "008"
     }
   ],
   "futureDirections": [
-    "Subnet masks & ARP",
+    "ARP and Ethernet switch learning; first-frame failure/transfer scenario",
+    "OS networking stack, driver and NIC; physical transmission",
+    "TCP reliability and connection state, UDP and TLS",
+    "PostgreSQL sessions and connection pooling; transactions, query plans, schema design and RLS",
     "Domain registration, nameservers and Cloudflare DNS configuration"
   ],
-  "completedLessonCount": 7,
+  "completedLessonCount": 8,
   "linkedLessonTitles": {
     "001": "Following a request to localhost",
     "002": "What happens when a process starts?",
@@ -278,6 +437,7 @@
     "004": "Concurrency and database transactions",
     "005": "Database durability and crash recovery",
     "006": "Cloudflare Tunnel, NAT and reverse proxies",
-    "007": "DHCP and network bootstrapping"
+    "007": "DHCP and network bootstrapping",
+    "008": "Subnet masks, ARP and next-hop routing"
   }
 }

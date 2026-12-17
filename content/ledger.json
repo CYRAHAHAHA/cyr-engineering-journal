@@ -7,7 +7,8 @@
     "004",
     "005",
     "006",
-    "007"
+    "007",
+    "008"
   ],
   "currentPendingLesson": null,
   "crossTopicConnections": [
@@ -52,6 +53,42 @@
         "Networking"
       ],
       "description": "Link-layer discovery bootstraps IP configuration before ordinary routed traffic."
+    },
+    {
+      "topics": [
+        "DHCP",
+        "Routing"
+      ],
+      "description": "DHCP-provided parameters establish connected/default routes; a WAN router may also act as a DHCP client."
+    },
+    {
+      "topics": [
+        "IP",
+        "Ethernet",
+        "ARP"
+      ],
+      "description": "Destination IP selects a route; ARP resolves the selected IPv4 next hop; Ethernet carries the packet within that link."
+    },
+    {
+      "topics": [
+        "Indexes",
+        "Routing"
+      ],
+      "description": "Both routing prefixes and database indexes preorganise lookup state to narrow search; their structures and correctness rules differ."
+    },
+    {
+      "topics": [
+        "DNS",
+        "Routing"
+      ],
+      "description": "DNS supplies an IP address, while the routing table independently determines the next hop."
+    },
+    {
+      "topics": [
+        "Control plane",
+        "Data plane"
+      ],
+      "description": "Reachability exchange and route selection prepare forwarding state; packet forwarding uses that state."
     }
   ],
   "independentlyDemonstratedKnowledge": [
@@ -61,10 +98,16 @@
     "Reversible router mappings",
     "Maintain a connection for future communication",
     "Time-limit cached DNS information",
-    "A no-IP-address helpline"
+    "A no-IP-address helpline",
+    "Proposed applying a mask to reveal shared address information; reasoned toward prefix preservation with concrete prompts.",
+    "Recalled changing frames around an IP packet during retrieval; still hazy on layer separation.",
+    "Derived need for routers to exchange reachability information; BGP mechanism not independently demonstrated."
   ],
   "misconceptions": [
-    "Initially treated Cloudflare Tunnel as bypassing the physical router."
+    "Initially treated Cloudflare Tunnel as bypassing the physical router.",
+    "Initially proposed trying local delivery before routing; corrected by ambiguous silence and broadcast overhead.",
+    "Initially thought the source MAC would remain unchanged across the routed path; revised after explanation, no mastery inferred.",
+    "Confused transport ports with HTTP URL routes in retrieval quiz; clarified."
   ],
   "conceptsIntroducedNotVerified": [
     "NAT/PAT and stateful firewall responsibilities.",
@@ -75,15 +118,24 @@
     "B-tree page layout and query plans",
     "Hardware atomic operations and transaction isolation",
     "WAL, fsync and cache durability",
-    "DHCP negotiation and broadcast delivery"
+    "DHCP negotiation and broadcast delivery",
+    "ARP (explicitly forgotten in retrieval quiz), neighbor cache and switch MAC learning.",
+    "Arbitrary-length subnet masks and longest-prefix matching independently.",
+    "BGP, autonomous systems and control-plane/data-plane distinction.",
+    "TCP, UDP, TLS, NIC and OS driver internals."
   ],
   "outstandingQuestions": [
     "How does PostgreSQL know which statements belong to the same transaction across concurrent backend instances?",
     "Can you explain why reading back a value does not guarantee persistence?",
-    "How does a machine determine whether to send a packet directly or through its gateway?"
+    "Trace the first local frame using ARP when the neighbor cache is empty; why do IP and MAC coexist?",
+    "Predict next-hop forwarding for overlapping prefixes without a supplied answer.",
+    "How do switches, OS drivers and NICs actually transmit data?"
   ],
   "futureLearningTopics": [
-    "Subnet masks & ARP",
+    "ARP and Ethernet switch learning; first-frame failure/transfer scenario",
+    "OS networking stack, driver and NIC; physical transmission",
+    "TCP reliability and connection state, UDP and TLS",
+    "PostgreSQL sessions and connection pooling; transactions, query plans, schema design and RLS",
     "Domain registration, nameservers and Cloudflare DNS configuration"
   ],
   "journeyStartedAt": "2026-11-30"
