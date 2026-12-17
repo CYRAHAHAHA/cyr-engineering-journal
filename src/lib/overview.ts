@@ -5,6 +5,12 @@ export interface AssessmentSnapshot {
   revision: number;
   date: string;
   basedOn: string;
+  assessmentType?: 'contemporaneous' | 'retrospective';
+  evaluatedThrough?: string;
+  coveredLessonIds?: string[];
+  evidenceReferences?: { lessonId: string; description: string }[];
+  changesSincePrevious?: string[];
+  remainingUncertainties?: string[];
   title: string;
   assessment: string;
   strengths: string[];
@@ -50,7 +56,19 @@ const historyFiles = preview
 const snapshots = [...Object.values(historyFiles), ...(source.latestAssessment ? [source.latestAssessment] : [])];
 const uniqueSnapshots = new Map(snapshots.map((snapshot) => [`${snapshot.revision}/${snapshot.date}`, snapshot]));
 
+function normalizeAssessment(snapshot: AssessmentSnapshot): AssessmentSnapshot {
+  if (snapshot.assessmentType || snapshot.evaluatedThrough) return snapshot;
+  const writtenDate = snapshot.basedOn.match(/^Retrospective assessment through lesson \d+; written (\d{4}-\d{2}-\d{2})\b/i)?.[1];
+  return writtenDate ? {
+    ...snapshot,
+    assessmentType: 'retrospective',
+    evaluatedThrough: snapshot.date,
+    date: writtenDate,
+  } : snapshot;
+}
+
 export const overviewContent: OverviewContent = {
   ...source,
-  assessmentHistory: Array.from(uniqueSnapshots.values()).sort((a, b) => b.date.localeCompare(a.date)),
+  assessmentHistory: Array.from(uniqueSnapshots.values(), normalizeAssessment).sort((a, b) => (b.evaluatedThrough ?? b.date).localeCompare(a.evaluatedThrough ?? a.date)
+    || b.date.localeCompare(a.date) || b.revision - a.revision),
 };

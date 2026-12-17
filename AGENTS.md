@@ -4,8 +4,8 @@ This repository is a personal software-engineering learning journal. Keep learne
 
 ## Ownership
 
-- **ChatGPT Tutor** owns the educational records and their scheduled publication to `main`. The protected production paths are `content/lessons/`, `content/assessments/`, `content/ledger.json` and `content/overview.json`. Routine tutor publishing is limited to those JSON files.
-- **Codex Frontend Developer** owns presentation, navigation, interactions and frontend dependencies. Use `content/fixtures/` for sample data and development experiments.
+- **ChatGPT Tutor** owns the educational records and their scheduled publication to `main`. The protected production paths are `content/lessons/`, `content/assessments/`, `content/ledger.json` `content/overview.json` and `content/assets/`. Routine tutor publishing is limited to those JSON files and educational assets.
+- **Codex Frontend Developer** owns presentation, navigation, interactions and frontend dependencies. Use `content/fixtures/` for sample data and development experiments, including diagrams under `content/fixtures/assets/`.
 - **Shared contracts** are `AGENTS.md`, `content/README.md`, `src/lib/content.ts` and `src/lib/overview.ts`. Read `content/README.md` when working on data loading, schema compatibility or content imports. Keep existing production JSON readable. Propose schema changes before editing the contract and prefer backward-compatible additions.
 
 During frontend work, leave protected production content intact. Do not delete, overwrite, rename, move or regenerate it. Keep authentic transcripts, student answers, teacher assessments and learning observations verbatim in storage. Preserve historical assessment snapshots as immutable records.
@@ -26,3 +26,5 @@ During frontend work, leave protected production content intact. Do not delete, 
 3. Run `npm run build` against the reconciled production content. Preserve remote educational records in any conflict and never force-push.
 
 Publish or deploy only with user authorization.
+
+Read the Educational Markdown and Conversation diagrams sections in `content/README.md` when authoring rich content or changing its renderer. Keep production records as Markdown strings with no HTML and use fixture files to exercise renderer changes.

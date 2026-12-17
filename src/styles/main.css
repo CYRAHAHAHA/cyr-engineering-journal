@@ -82,3 +82,20 @@ html, body, #root, #main { width: 100%; height: 100%; margin: 0; overflow: hidde
 @media (max-width: 43rem) {
   .message-header time { margin-inline-start: 0; }
 }
+
+.markdown { min-width: 0; }
+.markdown img { max-width: 100%; height: auto; }
+.markdown hr { border: 0; border-top: 1px solid var(--line); margin: 1rem 0; }
+.markdown li > p + p { margin-top: .45rem; }
+.markdown li > ul, .markdown li > ol { margin-block: .3rem; }
+.markdown th { text-align: left; }
+.educational-code { min-width: 0; overflow: hidden; margin: .85rem 0; border: 1px solid var(--line); border-radius: .65rem; background: #f6fafc; }
+.educational-code-bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .3rem .65rem; background: #e4eff5; color: var(--quiet); font: 650 .73rem/1.4 var(--interface); }
+.educational-code-bar button { min-height: 2rem; padding: .2rem .65rem; border: 1px solid #8fabbc; border-radius: .4rem; background: #f6fafc; color: var(--accent); }
+.educational-code-bar button:hover { background: #d6e8f3; }
+.educational-code-feedback { position: absolute; right: 4rem; }
+.markdown .educational-code pre { margin: 0; border: 0; background: transparent; }
+.educational-code pre .hljs { background: transparent; }
+.message .markdown p { white-space: pre-line; }
+.journal-outcomes summary { cursor: pointer; font-weight: 700; }
+.journal-outcomes section { margin-top: .85rem; }

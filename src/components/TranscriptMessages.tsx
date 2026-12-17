@@ -1,6 +1,7 @@
 import { messageLabels, preview, provenanceLabels, type Message } from '../lib/content';
 import { displayDate } from '../lib/dates';
 import { Markdown } from './Markdown';
+import { MessageContent } from './MessageContent';
 
 export function TranscriptMessages({ messages }: { messages: Message[] }) {
   return (
@@ -15,7 +16,7 @@ export function TranscriptMessages({ messages }: { messages: Message[] }) {
           {!preview && message.provenance !== 'verbatim' && (
             <p className="message-provenance">{provenanceLabels[message.provenance]}</p>
           )}
-          <Markdown>{message.content}</Markdown>
+          <MessageContent message={message} />
           {message.diagram && (
             <figure className="diagram-replacement">
               <figcaption><strong>{message.diagram.title}</strong><span>Diagram description</span></figcaption>

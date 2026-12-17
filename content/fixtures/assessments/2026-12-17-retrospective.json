@@ -1,0 +1,17 @@
+{
+  "revision": 2,
+  "date": "2026-12-17",
+  "assessmentType": "retrospective",
+  "evaluatedThrough": "2026-11-30",
+  "coveredLessonIds": ["001"],
+  "evidenceReferences": [
+    { "lessonId": "001", "description": "Discussion of the path from a development command to a response in the browser." }
+  ],
+  "basedOn": "Lesson 001",
+  "title": "Establishing a baseline",
+  "assessment": "Familiarity with development workflows was evident. The mechanisms connecting the runtime, operating system and browser still needed exploration.",
+  "strengths": ["Familiarity with development workflows"],
+  "developmentAreas": ["Tracing the mechanisms that connect execution and the browser"],
+  "focus": "Follow a request across the browser and runtime boundary.",
+  "remainingUncertainties": ["Whether the request path can be explained independently in a different setup."]
+}

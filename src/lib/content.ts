@@ -66,6 +66,18 @@ export type TraitAssessments = Partial<Record<keyof typeof traitLabels, {
 
 type LessonStatus = keyof typeof statusLabels;
 
+interface DiagramDetails {
+  id: string;
+  title: string;
+  description: string;
+  provenance: 'original' | 'reconstructed';
+}
+
+export type EducationalDiagram = DiagramDetails & (
+  | { type: 'mermaid'; source: string }
+  | { type: 'svg' | 'image'; src: string }
+);
+
 export interface Message {
   id: string;
   date: string | null;
@@ -74,6 +86,7 @@ export interface Message {
   format: 'markdown';
   content: string;
   provenance: keyof typeof provenanceLabels;
+  diagrams?: EducationalDiagram[];
   diagram?: {
     title: string;
     description: string;

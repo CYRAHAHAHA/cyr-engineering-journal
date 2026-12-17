@@ -29,7 +29,33 @@
       "kind": "opening_question",
       "format": "markdown",
       "provenance": "reconstructed_explanation",
-      "content": "Suppose a table holds one million orders. A query asks for the orders associated with a single customer. Before looking at a query plan, describe the work you expect the database to do with and without an index on `customer_id`.\n\n1. How does the database find which rows match?\n2. Where does it get the other columns requested by the query?"
+      "content": "Suppose a table holds one million orders. A query asks for the orders associated with a single customer. Before looking at a query plan, describe the work you expect the database to do with and without an index on `customer_id`.\n\n1. How does the database find which rows match?\n2. Where does it get the other columns requested by the query?\n\n[[diagram:index-tree]]\n\n## Lookup cost\n\n**Compare** the plans for `orders` before choosing an index.\n\n| Plan | Pages |\n| --- | ---: |\n| Index lookup | 4 |\n| Table scan | 120 |\n\nA rough model is $O(\\log n)$.\n\n```sql\nSELECT id FROM orders WHERE customer_id = 42;\n```\n\n```mermaid\nflowchart LR\nRoot --> Page --> Record\n```\n\n![Two branches split the index into key ranges](assets/003/index-tree.svg \"Index page layout\")",
+      "diagrams": [
+        {
+          "id": "index-tree",
+          "type": "svg",
+          "title": "Index tree",
+          "description": "A root page routes a lookup to one of two key ranges.",
+          "src": "assets/003/index-tree.svg",
+          "provenance": "reconstructed"
+        },
+        {
+          "id": "lookup-path",
+          "type": "mermaid",
+          "title": "Index lookup",
+          "description": "A lookup follows index pages to the matching row.",
+          "source": "flowchart LR\nRoot --> Leaf --> Row",
+          "provenance": "reconstructed"
+        },
+        {
+          "id": "index-image",
+          "type": "image",
+          "title": "Index tree image",
+          "description": "A raster version of the index tree showing its two key ranges.",
+          "src": "assets/003/index-tree.png",
+          "provenance": "reconstructed"
+        }
+      ]
     },
     {
       "id": "003-002",
