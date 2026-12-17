@@ -19,6 +19,10 @@ During frontend work, leave protected production content intact. Do not delete, 
 - Keep assessments evidence-based. Distinguish what was independently derived, guided, taught, introduced but unverified, and unresolved. Do not add grades or invented proficiency scores.
 - Preserve transcript provenance and completeness labels. Never reconstruct missing student messages as verbatim transcript.
 
+## Calendar and streaks
+
+Count only completed lessons on their recorded `completedAt` date. Never use start dates, scheduled dates or intermediate activity for calendar highlights, day counts or streaks. Multiple completions on one day count as one day and list all completed lessons.
+
 ## Frontend Git workflow
 
 1. At the start of frontend development, fetch `origin` and check `origin/main` for newer tutor changes. Reconcile any incoming updates while preserving local work and the tutor's production records.

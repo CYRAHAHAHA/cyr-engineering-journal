@@ -6,10 +6,10 @@ import { MessageContent } from './MessageContent';
 export function TranscriptMessages({ messages }: { messages: Message[] }) {
   return (
     <ol className="transcript">
-      {messages.map((message) => (
+      {messages.map((message, index) => (
         <li className={'message ' + message.role} key={message.id}>
           <header className="message-header">
-            <span className="speaker">{message.role === 'tutor' ? 'Tutor' : 'Student'}</span>
+            <span className="speaker"><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span> {message.role === 'tutor' ? 'Tutor' : 'You'}</span>
             <span>{messageLabels[message.kind]}</span>
             {message.date && <time dateTime={message.date}>{displayDate(message.date)}</time>}
           </header>

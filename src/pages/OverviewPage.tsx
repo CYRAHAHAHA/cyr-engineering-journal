@@ -1,3 +1,4 @@
+import { CheatSheet } from './CheatSheet';
 import { Markdown } from '../components/Markdown';
 import { useState } from 'react';
 import { displayDate } from '../lib/dates';
@@ -31,6 +32,7 @@ function AssessmentHistory({ assessment }: { assessment?: AssessmentSnapshot }) 
   if (!assessment) return <p className="overview-empty">No cumulative assessment has been published yet.</p>;
   return <>
     <header className="assessment-heading">
+      <span className="overview-label">Learning assessment</span>
       <h2>{assessment.title}</h2>
       <p className="assessment-date">
         {assessment.assessmentType === 'retrospective' && 'Retrospective · '}
@@ -70,7 +72,7 @@ function KnowledgeLandscape({ data }: { data: OverviewContent }) {
     .map((edge) => ({ ...edge, node: data.knowledgeNodes.find(({ id }) => id === (edge.from === selectedId ? edge.to : edge.from)) }))
     .filter((edge) => edge.node);
   return <>
-    <header className="overview-side-heading"><h2>How your knowledge connects</h2><p>Explored topics, not a mastery score.</p></header>
+    <header className="overview-side-heading"><span className="overview-label">Knowledge map</span><h2>How your knowledge connects</h2><p>Explored topics, not a mastery score.</p></header>
     {data.knowledgeNodes.length > 0 ? <>
       <div className="knowledge-map" role="group" aria-label="Select a topic to explore its connections">
         {data.knowledgeNodes.map((node) => <button type="button" key={node.id} aria-pressed={selectedId === node.id}
@@ -79,10 +81,10 @@ function KnowledgeLandscape({ data }: { data: OverviewContent }) {
       {selected && <section className="knowledge-connections" aria-live="polite">
         <h3>{selected.label}</h3>
         <p><LessonReferences ids={selected.lessonIds} /></p>
-        {connections.length ? <ul>{connections.map(({ label, node }) => <li key={node!.id}><span>{label}</span>{node!.label}</li>)}</ul> : <p>Start with this topic and explore its neighbouring ideas.</p>}
+        {connections.length ? <ul>{connections.map(({ label, node }) => <li key={node!.id}><span>{label}</span><button type="button" onClick={() => setSelectedId(node!.id)}>{node!.label} →</button></li>)}</ul> : <p>Start with this topic and explore its neighbouring ideas.</p>}
       </section>}
     </> : <p className="overview-empty">Knowledge connections will appear here as they are documented.</p>}
-    {data.derivedDiscoveries.length > 0 && <section className="overview-subsection"><h3>Independently derived discoveries</h3>
+    {data.derivedDiscoveries.length > 0 && <section className="overview-subsection discoveries"><h3>Independently derived discoveries</h3>
       {data.derivedDiscoveries.map((item) => <article className="discovery-row" key={item.discovery}>
         <strong>{item.discovery}</strong><span>{item.concept}</span><LessonReferences ids={item.lessonIds} />
       </article>)}
@@ -115,6 +117,7 @@ export function OverviewPage({ data }: { data: OverviewContent }) {
       </section>
     </div>
     <section className="journal-reading overview-column overview-knowledge" aria-label="Knowledge landscape">
+      <CheatSheet />
       <KnowledgeLandscape data={data} />
     </section>
   </>;
